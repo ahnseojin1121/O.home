@@ -213,8 +213,7 @@ export function LatestWidget() {
   const phFallback = ['cool', 'warm', 'red'];
   if (!seeRoad && !seeGal) return null;   // 둘 다 비공개면 위젯 자체를 띄우지 않는다 (v2.0)
   return (
-    <div className="panel widget" style={{ margin: 0 }}>
-      <h4>LATEST <span className="more" onClick={() => router.push('/backup')}>더보기 ›</span></h4>
+    <div className="panel widget" style={{ margin: 0, background: 'transparent', boxShadow: 'none' }}>
       <div className="latest-grid">
         {[0, 1, 2].map(i => {
           const it = latest[i];
