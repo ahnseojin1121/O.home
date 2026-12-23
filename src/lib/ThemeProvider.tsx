@@ -119,18 +119,26 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     }
   }, [draft, pageColor, pageBg, loaded]);
 
-  // 배경 이미지 (v1.9) — IndexedDB 파일을 blob URL로 풀어 --bg-image 적용 (그라데이션 모드면 해제)
+  // 배경 이미지 (v1.9) — 서버 공개 URL은 직접 CSS에 적용하고, 로컬 파일 id만 IndexedDB에서 읽는다.
   useEffect(() => {
     if (!loaded) return;
     const vars = draft.perMode[draft.mode];
     const root = document.documentElement;
     if (vars.bgType === 'image' && vars.bgImageId && !pageColor && !pageBg) {
+      const ref = vars.bgImageId;
+      // 서버 모드에서 업로드된 이미지는 공개 URL이므로 fetch/Blob 변환 없이 바로 표시한다.
+      if (/^https?:\/\//i.test(ref) || /^data:/i.test(ref)) {
+        root.style.setProperty('--bg-image', `url("${ref.replace(/["\\\\]/g, '')}")`);
+        return () => root.style.removeProperty('--bg-image');
+      }
       let cancelled = false;
       let url: string | null = null;
-      getBlob(vars.bgImageId).then(b => {
+      getBlob(ref).then(b => {
         if (cancelled || !b) return;
         url = URL.createObjectURL(b);
         root.style.setProperty('--bg-image', `url("${url}")`);
+      }).catch(() => {
+        if (!cancelled) root.style.removeProperty('--bg-image');
       });
       return () => {
         cancelled = true;
