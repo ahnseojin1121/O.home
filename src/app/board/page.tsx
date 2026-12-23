@@ -105,7 +105,7 @@ function BoardInner() {
             // 대표 이미지(직접 선택 + 크롭) 우선, 없으면 본문 첫 이미지 (v1.9)
             const thumb = canRead(p) ? (p.thumbSrc ?? firstImage(p.body)) : null;
             return (
-              <div className="bticket" key={p.id} onClick={() => { if (canRead(p)) router.push(`/board/${p.id}`); }}>
+              <div className="bticket" key={p.id} onClick={() => { if (canRead(p)) window.location.assign(`/board/${p.id}`); }}>
                 <div className="bt-thumb">
                   {thumb
                     ? <CropImg src={thumb} crop={p.thumbSrc ? p.thumbCrop : undefined} />
@@ -133,7 +133,7 @@ function BoardInner() {
         /* 기본형 스킨 — 리스트 행 (글씨색은 게시판 관리에서 지정 가능, v1.9) */
         <div className="panel board-list flush" style={board.fg ? { color: board.fg } : undefined}>
           {pageList.map(p => (
-            <div className="brow" key={p.id} onClick={() => { if (canRead(p)) router.push(`/board/${p.id}`); }}>
+            <div className="brow" key={p.id} onClick={() => { if (canRead(p)) window.location.assign(`/board/${p.id}`); }}>
               <span className="cat">{postBadge(p)}</span>
               {canRead(p) ? (
                 <b>

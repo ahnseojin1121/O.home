@@ -51,7 +51,7 @@ export default function RelsPage() {
               onClick={() => {
                 if (editOn) return;
                 if (memberLocked) { toast('멤버공개 — 로그인 후 열람할 수 있습니다'); return; }
-                router.push(`/rels/${r.id}`);
+                window.location.assign(`/rels/${r.id}`);
               }}>
               <div className="thumb" style={{ position: 'relative' }}>
                 <CroppedBlobImg fileRef={r.thumbId} crop={r.thumbCrop} ph={r.thumbClass}

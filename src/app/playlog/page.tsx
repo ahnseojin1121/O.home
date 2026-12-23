@@ -77,7 +77,7 @@ function PlaylogPageInner() {
 
   // 모바일 전용 — URL 열이 없으므로 Playtime 밑줄 탭으로 로그 이동 (4.16)
   const openLogMobile = (r: PlayRecord) => {
-    if (r.logId && window.matchMedia('(max-width:620px)').matches) router.push(`/trpg/${r.logId}`);
+    if (r.logId && window.matchMedia('(max-width:620px)').matches) window.location.assign(`/trpg/${r.logId}`);
   };
 
   return (
@@ -147,13 +147,13 @@ function PlaylogPageInner() {
                       <a href={r.url} target="_blank" rel="noreferrer" data-tip="링크 열기 (새 탭)"><ClipIcon /></a>
                     ) : r.logId ? (
                       <a data-tip="백업 로그 보기" style={{ cursor: 'var(--cur-pointer,pointer)' }}
-                        onClick={() => router.push(`/trpg/${r.logId}`)}><ClipIcon /></a>
+                        onClick={() => window.location.assign(`/trpg/${r.logId}`)}><ClipIcon /></a>
                     ) : null}
                   </td>
                 )}
                 {isAdmin && !isMobile && (
                   <td className="td-mng">
-                    <button onClick={() => router.push(`/playlog/${r.id}/edit`)} data-tip="편집">✎</button>
+                    <button onClick={() => window.location.assign(`/playlog/${r.id}/edit`)} data-tip="편집">✎</button>
                     <button onClick={() => setDelFor(r)} data-tip="삭제">✕</button>
                   </td>
                 )}

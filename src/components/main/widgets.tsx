@@ -1,7 +1,6 @@
 'use client';
 // 메인 위젯 렌더러 (4.0) — DIARY/LATEST/UPCOMING 등은 해당 기능(2·3차) 전까지 데모 데이터
 import React, { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
 import { WidgetConf, useMainStore, WIDGET_META, decoSlides } from '@/lib/mainStore';
 import { useAuth } from '@/lib/auth';
 import { boardEntries, useMenuSettings, buildMenu, canViewHref } from '@/lib/menuStore';
@@ -38,7 +37,6 @@ function useEditEvent(id: string, onOpen: () => void) {
 export function BannerWidget({ conf }: { conf: WidgetConf }) {
   const { isAdmin } = useAuth();
   const { editOn, updateWidget } = useMainStore();
-  const router = useRouter();
   const [cur, setCur] = useState(0);
   const [mngOpen, setMngOpen] = useState(false);
   useEditEvent(conf.id, () => setMngOpen(true));   // 편집모드 우클릭 → 설정 (v1.9)
@@ -58,7 +56,7 @@ export function BannerWidget({ conf }: { conf: WidgetConf }) {
     // 기존 저장분에 풀주소가 있어도 같은 사이트면 내부 이동으로 (v1.9)
     const l = normalizeInternalLink(s.link);
     if (/^https?:\/\//.test(l)) window.open(l, '_blank');
-    else router.push(l);
+    else window.location.assign(l);
   };
 
   return (
@@ -101,7 +99,6 @@ export function BannerWidget({ conf }: { conf: WidgetConf }) {
 
 /* ---------- 메뉴리스트 (모바일 전용, 8장) ---------- */
 export function MenuListWidget() {
-  const router = useRouter();
   const [open, setOpen] = useState<string | null>(null);
   const [menuSet, , menuLoaded] = useMenuSettings(); // 메뉴 관리 (5.2) 반영
   const { boards, loaded: boardsLoaded } = useBoards(); // 다중 게시판 (5.2)
@@ -113,11 +110,11 @@ export function MenuListWidget() {
           <div key={m.label} className={`mgrp ${open === m.label ? 'open' : ''}`}>
             <a onClick={() => setOpen(o => (o === m.label ? null : m.label))}>{m.label}</a>
             <div className="msub">
-              {m.children.map(c => <a key={c.href} onClick={() => router.push(c.href)}>{c.label}</a>)}
+              {m.children.map(c => <a key={c.href} onClick={() => window.location.assign(c.href)}>{c.label}</a>)}
             </div>
           </div>
         ) : (
-          <a key={m.label} onClick={() => router.push(m.href!)}>{m.label}</a>
+          <a key={m.label} onClick={() => window.location.assign(m.href!)}>{m.label}</a>
         )
       )}
     </div>
@@ -153,7 +150,6 @@ export function MemoWidget({ conf }: { conf: WidgetConf }) {
 
 /* ---------- DIARY (최근 일기 — 실데이터, 4.14) ---------- */
 export function DiaryWidget() {
-  const router = useRouter();
   const { user, isAdmin } = useAuth();
   const [posts] = useLocalList<DiaryPost>('ohome.diary.v1', DIARY_SEED);
   const [moods] = useLocalList<Mood>('ohome.moods.v1', MOOD_SEED);
@@ -170,11 +166,11 @@ export function DiaryWidget() {
   if (!canSee) return null;   // 메뉴가 비공개면 위젯 자체를 띄우지 않는다 (v2.0)
   return (
     <div className="panel widget" style={{ margin: 0 }}>
-      <h4>DIARY <span className="more" onClick={() => router.push('/diary')}>더보기 ›</span></h4>
+      <h4>DIARY <span className="more" onClick={() => window.location.assign('/diary')}>더보기 ›</span></h4>
       {latest.map(p => {
         const m = moods.find(x => x.id === p.moodId);
         return (
-          <div key={p.id} className="diary-mini" onClick={() => router.push(`/diary#${p.id}`)}>
+          <div key={p.id} className="diary-mini" onClick={() => window.location.assign(`/diary#${p.id}`)}>
             <div className="mood" style={{ background: moodTint(m?.color ?? '#888'), color: m?.color }}>{m?.icon ?? '·'}</div>
             <div className="t"><span className="tt">{p.title}</span> <small>{p.date.slice(5).replace('-', '.')}{m ? ` · ${m.name}` : ''}</small></div>
           </div>
@@ -321,7 +317,6 @@ export function TodoWidget({ conf }: { conf: WidgetConf }) {
 
 /* ---------- UPCOMING (다가오는 일정 — 스케줄러 실데이터, 4.12) ---------- */
 export function UpcomingWidget() {
-  const router = useRouter();
   const { user, isAdmin } = useAuth();
   const { st } = useSched();   // 인자 없이 = 모든 스케줄러 (v2.0 — 어느 것이든 다가오는 일정은 다가온다)
   /* 메뉴에서 비공개로 둔 스케줄러는 위젯에도 안 나온다 (v2.0).
@@ -351,7 +346,7 @@ export function UpcomingWidget() {
     .slice(0, 3);
   if (!canSee) return null;   // 메뉴가 비공개면 위젯 자체를 띄우지 않는다 (v2.0)
   return (
-    <div className="panel widget" style={{ cursor: 'var(--cur-pointer,pointer)' }} onClick={() => router.push('/cal')}>
+    <div className="panel widget" style={{ cursor: 'var(--cur-pointer,pointer)' }} onClick={() => window.location.assign('/cal')}>
       <h4>UPCOMING <span className="more">더보기 ›</span></h4>
       {upcoming.map(({ e, d }) => (
         <div key={e.id} className="dday-row">
@@ -443,7 +438,6 @@ function ContainImg({ fileRef, rounded }: { fileRef: string; rounded: boolean })
 export function DecoWidget({ conf }: { conf: WidgetConf }) {
   const { isAdmin } = useAuth();
   const { editOn } = useMainStore();
-  const router = useRouter();
   const [open, setOpen] = useState(false);
   const rounded = (conf.settings.rounded as boolean) ?? true;
   const fit = (conf.settings.fit as 'cover' | 'contain') ?? 'cover';   // 꽉 채움(잘림) / 비율 유지 (v1.9)
@@ -466,7 +460,7 @@ export function DecoWidget({ conf }: { conf: WidgetConf }) {
     if (cur?.link) {
       const l = normalizeInternalLink(cur.link);
       if (/^https?:\/\//.test(l)) window.open(l, '_blank');
-      else router.push(l);
+      else window.location.assign(l);
     }
   };
   return (
@@ -507,7 +501,6 @@ export function DecoWidget({ conf }: { conf: WidgetConf }) {
 
 /* ---------- 스티커 메모 미니보드 (4.6) — 읽기 전용 축소 보드, 클릭 시 /memo ---------- */
 export function MemoBoardWidget() {
-  const router = useRouter();
   const { user, isAdmin } = useAuth();
   const [memos] = useLocalList<StickyMemo>('ohome.memo.v1', MEMO_SEED);
   const [settings] = useMemoSettings();
@@ -517,7 +510,7 @@ export function MemoBoardWidget() {
   return (
     <div className="panel widget" style={{ display: 'flex', flexDirection: 'column' }}>
       <h4>STICKY</h4>
-      <div className="memo-mini" onClick={() => router.push('/memo')}>
+      <div className="memo-mini" onClick={() => window.location.assign('/memo')}>
         {memos.map(m => (
           <div key={m.id} className="postit"
             style={{
@@ -539,7 +532,6 @@ export function MemoBoardWidget() {
    이름은 신청자 리스트와 **같은 규칙**으로 가린다 — 관리자만 전체, 나머지는 앞 몇 글자만.
    마감이 없는 신청은 「다가오는 마감」이 아니므로 넣지 않는다. 지난 마감도 뺀다. */
 export function ApplyWidget({ conf }: { conf: WidgetConf }) {
-  const router = useRouter();
   const { user, isAdmin } = useAuth();
   const { editOn, updateWidget } = useMainStore();
   // 메뉴에서 비공개로 둔 신청자 리스트는 위젯에도 안 나온다 (v2.0)
@@ -574,9 +566,9 @@ export function ApplyWidget({ conf }: { conf: WidgetConf }) {
       onClick={e => {
         if ((e.target as HTMLElement).closest('.modal-ov')) return;
         if (editOn) return;   // 편집모드에서는 배치·우클릭 메뉴가 우선
-        router.push('/comm-apply');
+        window.location.assign('/comm-apply');
       }}>
-      <h4>COMMISSION <span className="more" onClick={e => { e.stopPropagation(); router.push('/comm-apply'); }}>전체 ›</span></h4>
+      <h4>COMMISSION <span className="more" onClick={e => { e.stopPropagation(); window.location.assign('/comm-apply'); }}>전체 ›</span></h4>
       {shown.map(a => {
         const badge = settings.applyBadges.find(b => b.id === a.badgeId);
         return (
