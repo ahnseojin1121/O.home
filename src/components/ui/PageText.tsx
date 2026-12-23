@@ -2,7 +2,7 @@
 // 페이지 타이틀/설명 문구 편집 (5.2) — 관리자가 각 페이지 상단 설명을 자유 수정
 // 호버 시 좌우반전 연필(✎)이 표시되고, 클릭하면 그 자리에서 입력 (localStorage → DB 이전 예정)
 import React, { useEffect, useState } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { useAuth } from '@/lib/auth';
 import { useMenuSettings, pageTitleFor } from '@/lib/menuStore';
 import { refreshPage } from '@/lib/pageRefresh';
@@ -16,7 +16,6 @@ const STORAGE_KEY = 'ohome.pagetext.v1';
 export function PageTitle({ children, href, style }: {
   children: React.ReactNode; href?: string; style?: React.CSSProperties;
 }) {
-  const router = useRouter();
   const pathname = usePathname();
   const [ms] = useMenuSettings();
   const target = href ?? `/${pathname.split('/')[1] ?? ''}`;
