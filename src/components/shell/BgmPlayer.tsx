@@ -4,6 +4,7 @@
 // 브라우저 정책상 소리 재생은 사용자의 첫 클릭부터 시작
 import React, { useEffect, useRef, useState } from 'react';
 import { useBgm } from '@/lib/bgmStore';
+import { usePathname } from 'next/navigation';
 
 /** 흐르는 글씨 — 재생 중이고 글자가 넘칠 때만 무한 스크롤, 평소엔 말줄임.
  *  넘침 판정은 숨김 측정용 스팬으로 — 마운트 직후(레이아웃·폰트 확정 전) 1회 측정만 하면
@@ -60,6 +61,7 @@ const ListIcon = () => (
 );
 
 export function BgmPlayer() {
+  const pathname = usePathname();
   const { state } = useBgm();
   const { tracks, settings } = state;
   const [idx, setIdx] = useState(0);
@@ -74,24 +76,8 @@ export function BgmPlayer() {
   const rootRef = useRef<HTMLDivElement>(null);
   const [dragPos, setDragPos] = useState<{ x: number; y: number } | null>(null);
   const [positionLocked, setPositionLocked] = useState(false);
-  const [windowFocused, setWindowFocused] = useState(true);
   const dragRef = useRef<{ x: number; y: number; left: number; top: number } | null>(null);
 
-  // 다른 창이나 브라우저 탭으로 전환하면 위젯만 숨기고 음악 재생은 계속 유지한다.
-  useEffect(() => {
-    const syncVisibility = () => setWindowFocused(document.visibilityState === 'visible' && document.hasFocus());
-    const onBlur = () => setWindowFocused(false);
-    const onFocus = () => setWindowFocused(document.visibilityState === 'visible');
-    window.addEventListener('blur', onBlur);
-    window.addEventListener('focus', onFocus);
-    document.addEventListener('visibilitychange', syncVisibility);
-    syncVisibility();
-    return () => {
-      window.removeEventListener('blur', onBlur);
-      window.removeEventListener('focus', onFocus);
-      document.removeEventListener('visibilitychange', syncVisibility);
-    };
-  }, []);
 
   // 사용자가 옮긴 위치는 이 브라우저에 저장해 다음 방문에도 유지한다.
   useEffect(() => {
@@ -314,7 +300,7 @@ export function BgmPlayer() {
     <div
       ref={rootRef}
       className={`bgm ${folded ? 'folded' : ''} ${settings.position === 'bl' ? 'bgm-left' : ''}`}
-      hidden={!windowFocused}
+      hidden={pathname !== '/'}
       style={dragPos
         ? { left: dragPos.x, top: dragPos.y, right: 'auto', bottom: 'auto', cursor: positionLocked ? 'default' : 'grab', touchAction: positionLocked ? 'auto' : 'none' }
         : settings.position === 'bl' ? { right: 'auto', left: 20, cursor: positionLocked ? 'default' : 'grab', touchAction: positionLocked ? 'auto' : 'none' } : { cursor: positionLocked ? 'default' : 'grab', touchAction: positionLocked ? 'auto' : 'none' }}
