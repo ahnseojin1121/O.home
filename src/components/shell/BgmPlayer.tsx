@@ -74,7 +74,24 @@ export function BgmPlayer() {
   const rootRef = useRef<HTMLDivElement>(null);
   const [dragPos, setDragPos] = useState<{ x: number; y: number } | null>(null);
   const [positionLocked, setPositionLocked] = useState(false);
+  const [windowFocused, setWindowFocused] = useState(true);
   const dragRef = useRef<{ x: number; y: number; left: number; top: number } | null>(null);
+
+  // 다른 창이나 브라우저 탭으로 전환하면 위젯만 숨기고 음악 재생은 계속 유지한다.
+  useEffect(() => {
+    const syncVisibility = () => setWindowFocused(document.visibilityState === 'visible' && document.hasFocus());
+    const onBlur = () => setWindowFocused(false);
+    const onFocus = () => setWindowFocused(document.visibilityState === 'visible');
+    window.addEventListener('blur', onBlur);
+    window.addEventListener('focus', onFocus);
+    document.addEventListener('visibilitychange', syncVisibility);
+    syncVisibility();
+    return () => {
+      window.removeEventListener('blur', onBlur);
+      window.removeEventListener('focus', onFocus);
+      document.removeEventListener('visibilitychange', syncVisibility);
+    };
+  }, []);
 
   // 사용자가 옮긴 위치는 이 브라우저에 저장해 다음 방문에도 유지한다.
   useEffect(() => {
@@ -297,6 +314,7 @@ export function BgmPlayer() {
     <div
       ref={rootRef}
       className={`bgm ${folded ? 'folded' : ''} ${settings.position === 'bl' ? 'bgm-left' : ''}`}
+      hidden={!windowFocused}
       style={dragPos
         ? { left: dragPos.x, top: dragPos.y, right: 'auto', bottom: 'auto', cursor: positionLocked ? 'default' : 'grab', touchAction: positionLocked ? 'auto' : 'none' }
         : settings.position === 'bl' ? { right: 'auto', left: 20, cursor: positionLocked ? 'default' : 'grab', touchAction: positionLocked ? 'auto' : 'none' } : { cursor: positionLocked ? 'default' : 'grab', touchAction: positionLocked ? 'auto' : 'none' }}
