@@ -58,7 +58,7 @@ export function BannerWidget({ conf }: { conf: WidgetConf }) {
     // 기존 저장분에 풀주소가 있어도 같은 사이트면 내부 이동으로 (v1.9)
     const l = normalizeInternalLink(s.link);
     if (/^https?:\/\//.test(l)) window.open(l, '_blank');
-    else router.push(l);
+    else window.location.assign(l);
   };
 
   return (
@@ -113,11 +113,11 @@ export function MenuListWidget() {
           <div key={m.label} className={`mgrp ${open === m.label ? 'open' : ''}`}>
             <a onClick={() => setOpen(o => (o === m.label ? null : m.label))}>{m.label}</a>
             <div className="msub">
-              {m.children.map(c => <a key={c.href} onClick={() => router.push(c.href)}>{c.label}</a>)}
+              {m.children.map(c => <a key={c.href} onClick={() => window.location.assign(c.href)}>{c.label}</a>)}
             </div>
           </div>
         ) : (
-          <a key={m.label} onClick={() => router.push(m.href!)}>{m.label}</a>
+          <a key={m.label} onClick={() => window.location.assign(m.href!)}>{m.label}</a>
         )
       )}
     </div>
@@ -170,11 +170,11 @@ export function DiaryWidget() {
   if (!canSee) return null;   // 메뉴가 비공개면 위젯 자체를 띄우지 않는다 (v2.0)
   return (
     <div className="panel widget" style={{ margin: 0 }}>
-      <h4>DIARY <span className="more" onClick={() => router.push('/diary')}>더보기 ›</span></h4>
+      <h4>DIARY <span className="more" onClick={() => window.location.assign('/diary')}>더보기 ›</span></h4>
       {latest.map(p => {
         const m = moods.find(x => x.id === p.moodId);
         return (
-          <div key={p.id} className="diary-mini" onClick={() => router.push(`/diary#${p.id}`)}>
+          <div key={p.id} className="diary-mini" onClick={() => window.location.assign(`/diary#${p.id}`)}>
             <div className="mood" style={{ background: moodTint(m?.color ?? '#888'), color: m?.color }}>{m?.icon ?? '·'}</div>
             <div className="t"><span className="tt">{p.title}</span> <small>{p.date.slice(5).replace('-', '.')}{m ? ` · ${m.name}` : ''}</small></div>
           </div>
@@ -351,7 +351,7 @@ export function UpcomingWidget() {
     .slice(0, 3);
   if (!canSee) return null;   // 메뉴가 비공개면 위젯 자체를 띄우지 않는다 (v2.0)
   return (
-    <div className="panel widget" style={{ cursor: 'var(--cur-pointer,pointer)' }} onClick={() => router.push('/cal')}>
+    <div className="panel widget" style={{ cursor: 'var(--cur-pointer,pointer)' }} onClick={() => window.location.assign('/cal')}>
       <h4>UPCOMING <span className="more">더보기 ›</span></h4>
       {upcoming.map(({ e, d }) => (
         <div key={e.id} className="dday-row">
@@ -466,7 +466,7 @@ export function DecoWidget({ conf }: { conf: WidgetConf }) {
     if (cur?.link) {
       const l = normalizeInternalLink(cur.link);
       if (/^https?:\/\//.test(l)) window.open(l, '_blank');
-      else router.push(l);
+      else window.location.assign(l);
     }
   };
   return (
@@ -517,7 +517,7 @@ export function MemoBoardWidget() {
   return (
     <div className="panel widget" style={{ display: 'flex', flexDirection: 'column' }}>
       <h4>STICKY</h4>
-      <div className="memo-mini" onClick={() => router.push('/memo')}>
+      <div className="memo-mini" onClick={() => window.location.assign('/memo')}>
         {memos.map(m => (
           <div key={m.id} className="postit"
             style={{
@@ -574,9 +574,9 @@ export function ApplyWidget({ conf }: { conf: WidgetConf }) {
       onClick={e => {
         if ((e.target as HTMLElement).closest('.modal-ov')) return;
         if (editOn) return;   // 편집모드에서는 배치·우클릭 메뉴가 우선
-        router.push('/comm-apply');
+        window.location.assign('/comm-apply');
       }}>
-      <h4>COMMISSION <span className="more" onClick={e => { e.stopPropagation(); router.push('/comm-apply'); }}>전체 ›</span></h4>
+      <h4>COMMISSION <span className="more" onClick={e => { e.stopPropagation(); window.location.assign('/comm-apply'); }}>전체 ›</span></h4>
       {shown.map(a => {
         const badge = settings.applyBadges.find(b => b.id === a.badgeId);
         return (
