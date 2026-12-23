@@ -289,7 +289,7 @@ function DesignPane() {
                   onClick={() => setVar('bgImageId', undefined)}>REMOVE</button>
               )}
               <span className="cp-lb">블러</span>
-              <KStep value={state.vars.bgBlur ?? 0} min={0} max={30} step={2} suffix="px"
+              <KStep value={state.vars.bgBlur ?? 8} min={0} max={30} step={2} suffix="px"
                 onChange={v => setVar('bgBlur', v)} />
             </>
           )}
