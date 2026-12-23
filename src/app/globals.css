@@ -1747,7 +1747,7 @@ body.edit-on .main-grid.gridlines .wgt{outline-offset:0}
 .cal-mlist .ev-row i{width:8px;height:8px;border-radius:50%;flex-shrink:0}
 
 /* 이미지 위젯 슬라이드 표시점 (v2.0) — 배너와 같은 모양, 위젯이 작으니 조금 작게 */
-.deco-dots{position:absolute;right:8px;bottom:8px;display:flex;gap:4px;z-index:3}
+.deco-dots{display:none !important}
 .deco-dots i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.5);box-shadow:0 0 3px rgba(0,0,0,.35);transition:.2s;cursor:var(--cur-pointer,pointer)}
 .deco-dots i.on{background:#fff;width:13px;border-radius:3px}
 
