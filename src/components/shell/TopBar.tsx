@@ -77,6 +77,20 @@ export function TopBar() {
 
   // 편집모드 중에는 이동 전에 종료 확인 (v1.8)
   // 지금 보고 있는 메뉴를 다시 누르면 그 페이지를 새로 불러옴 — 다시 접속하는 느낌 (v1.9 사용자 요청)
+  const navLink = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (guardNav(href)) {
+      e.preventDefault();
+      return;
+    }
+    // 같은 하위 메뉴를 다시 누르면 기존의 페이지 초기화 동작을 유지한다.
+    const cur = pathname + window.location.search;
+    if (href === cur) {
+      e.preventDefault();
+      refreshPage();
+    }
+    // 다른 주소는 링크의 기본 브라우저 이동에 맡겨 화면과 주소를 함께 전환한다.
+  };
+
   const nav = (href: string) => {
     if (guardNav(href)) return;
     // 같은 메뉴 재클릭 — 브라우저 새로고침 대신 페이지만 처음 상태로 다시 그림 (BGM이 끊기지 않게, v1.9).
@@ -148,9 +162,9 @@ export function TopBar() {
               </button>
               <div className="sub">
                 {item.children.map(c => (
-                  <button key={c.href} onClick={() => nav(c.href)}>
+                  <a key={c.href} href={c.href} onClick={e => navLink(e, c.href)}>
                     {c.label}{dotHrefs.has(c.href) && <small className="nd">●</small>}
-                  </button>
+                  </a>
                 ))}
               </div>
             </div>
@@ -176,9 +190,9 @@ export function TopBar() {
                   <div className="sub-grp" key={item.label}>
                     <div className="sub-cap">{item.label}</div>
                     {item.children.map(c => (
-                      <button key={c.href} onClick={() => nav(c.href)}>
+                      <a key={c.href} href={c.href} onClick={e => navLink(e, c.href)}>
                         {c.label}{dotHrefs.has(c.href) && <small className="nd">●</small>}
-                      </button>
+                      </a>
                     ))}
                   </div>
                 ) : (
