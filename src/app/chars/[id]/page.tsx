@@ -4,7 +4,7 @@
 // AU 선택 시 프로필 전체(이름·스펙·아트·탭·소개)가 그 AU의 값으로 전환 (charWithAu) —
 // 편집은 EDIT → /chars/[id]/edit?au= 전용 페이지에서 새 프로필처럼 작성 (v1.9 사용자 확정)
 import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
-import { useParams, useRouter, useSearchParams } from 'next/navigation';
+import { useParams, useSearchParams } from 'next/navigation';
 import { useAuth } from '@/lib/auth';
 import { useLocalList } from '@/lib/postStore';
 import { Character, CHAR_SEED, charGrant, charWithAu, chipBorder, Relation, REL_SEED } from '@/lib/charStore';
@@ -20,7 +20,6 @@ import { ConfirmModal } from '@/components/ui/Modal';
 
 function CharDetailInner() {
   const { id } = useParams<{ id: string }>();
-  const router = useRouter();
   const { user, isAdmin } = useAuth();
   const [chars, setChars, loaded] = useLocalList<Character>('ohome.chars.v1', CHAR_SEED);
   const [rels] = useLocalList<Relation>('ohome.rels.v1', REL_SEED);
@@ -137,7 +136,7 @@ function CharDetailInner() {
           {/* 관리자 또는 「편집까지」 권한 회원 (3차 회원-캐릭터 연결, v1.9)
               — AU 선택 상태의 EDIT은 그 AU 전용 프로필 편집으로 진입 */}
           {(isAdmin || charGrant(ch, user?.id) === 'edit') && (
-            <button className="btn btn-dark" onClick={() => router.push(editHref)}>EDIT</button>
+            <button className="btn btn-dark" onClick={() => window.location.assign(editHref)}>EDIT</button>
           )}
           {isAdmin && <button className="btn btn-dark" onClick={() => setDelAsk(true)}>DELETE</button>}
         </div>
@@ -146,7 +145,7 @@ function CharDetailInner() {
           body="프로필·탭 정보가 함께 삭제되며 복구할 수 없습니다. 이 캐릭터가 들어간 자관에서는 멤버 표시가 사라집니다."
           onClose={() => setDelAsk(false)}
           buttons={[
-            { label: 'DELETE', kind: 'accent', onClick: () => { setChars(chars.filter(c => c.id !== ch.id)); router.push('/chars'); } },
+            { label: 'DELETE', kind: 'accent', onClick: async () => { await setChars(chars.filter(c => c.id !== ch.id)); window.location.assign('/chars'); } },
             { label: 'CANCEL', kind: 'ghost', onClick: () => setDelAsk(false) },
           ]} />
       </div>
@@ -184,7 +183,7 @@ function CharDetailInner() {
             이 AU의 「{ch.name}」이 아직 등록되지 않았습니다 — 등록하면 이 캐릭터의 AU 프로필로 연동됩니다
           </p>
           {(isAdmin || charGrant(ch, user?.id) === 'edit') && (
-            <button className="btn btn-dark" onClick={() => router.push(editHref)}>＋ AU 캐릭터 등록</button>
+            <button className="btn btn-dark" onClick={() => window.location.assign(editHref)}>＋ AU 캐릭터 등록</button>
           )}
         </div>
       ) : (
@@ -197,7 +196,7 @@ function CharDetailInner() {
           ))}
           {isAdmin && (
             <button data-tip="탭 추가 (편집모드)" style={{ borderStyle: 'dashed', fontSize: 13 }}
-              onClick={() => router.push(editHref)}>＋</button>
+              onClick={() => window.location.assign(editHref)}>＋</button>
           )}
         </div>
 
