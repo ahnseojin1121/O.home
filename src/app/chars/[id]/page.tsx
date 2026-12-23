@@ -145,7 +145,7 @@ function CharDetailInner() {
           body="프로필·탭 정보가 함께 삭제되며 복구할 수 없습니다. 이 캐릭터가 들어간 자관에서는 멤버 표시가 사라집니다."
           onClose={() => setDelAsk(false)}
           buttons={[
-            { label: 'DELETE', kind: 'accent', onClick: () => { await setChars(chars.filter(c => c.id !== ch.id)); window.location.assign('/chars'); } },
+            { label: 'DELETE', kind: 'accent', onClick: async () => { await setChars(chars.filter(c => c.id !== ch.id)); window.location.assign('/chars'); } },
             { label: 'CANCEL', kind: 'ghost', onClick: () => setDelAsk(false) },
           ]} />
       </div>
