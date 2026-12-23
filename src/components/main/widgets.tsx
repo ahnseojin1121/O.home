@@ -187,7 +187,6 @@ export function DiaryWidget() {
 
 /* ---------- LATEST (최신 그림 — 로드비 + 갤러리 통합 최신 3장, v1.9 사용자 피드백) ---------- */
 export function LatestWidget() {
-  const router = useRouter();
   const { user, isAdmin } = useAuth();
   const [roads] = useLocalList<RoadItem>('ohome.road.v1', ROAD_SEED);
   const [backups] = useLocalList<BackupPost>('ohome.backup.v1', BACKUP_SEED);
@@ -219,7 +218,7 @@ export function LatestWidget() {
           const it = latest[i];
           return (
             <div key={it?.id ?? i} style={{ aspectRatio: '1', borderRadius: 0, overflow: 'hidden', position: 'relative', cursor: it ? 'pointer' : undefined }}
-              onClick={() => { if (it) router.push(it.href); }} data-tip={it?.tip}>
+              onClick={() => { if (it) window.location.assign(it.href); }} data-tip={it?.tip}>
               <BlobImg fileRef={it?.ref} ph={it?.ph || phFallback[i]} />
             </div>
           );
