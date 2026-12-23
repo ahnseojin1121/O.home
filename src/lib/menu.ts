@@ -22,11 +22,8 @@ export const FEATURES: { href: string; label: string }[] = [
   { href: '/playlog', label: '플레이기록' },
   { href: '/comm', label: '커미션' },
   { href: '/comm-apply', label: '신청자 리스트' },
-  { href: '/cal', label: '스케줄러' },
   { href: '/diary', label: '다이어리' },
   { href: '/threads', label: '감상타래' },
-  { href: '/memo', label: '메모장' },
-  { href: '/guest', label: '방명록' },
 ];
 
 export const DEFAULT_MENU: MenuItem[] = [
@@ -65,11 +62,8 @@ export const DEFAULT_MENU: MenuItem[] = [
   {
     label: '기록',
     children: [
-      { label: '스케줄러', href: '/cal' },
       { label: '다이어리', href: '/diary' },
       { label: '감상타래', href: '/threads' },
-      { label: '메모장', href: '/memo' },
     ],
   },
-  { label: '방명록', href: '/guest' },
 ];
