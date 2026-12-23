@@ -3,13 +3,14 @@
 // [data-tip] 속성이 있는 요소에 호버하면 body 레벨 고정 팝업으로 표시 —
 // 부모 overflow에 잘리지 않고, 화면 밖으로 나가지 않으며, 공간이 없으면 아래로 뜸.
 // 드롭다운 색 변형은 data-tip-dd(또는 기존 .tipd-dd 클래스).
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 
 export function TipLayer() {
+  const popRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
-    const pop = document.createElement('div');
-    pop.className = 'tip-pop';
-    document.body.appendChild(pop);
+    const pop = popRef.current;
+    if (!pop) return;
     let cur: Element | null = null;
 
     const hide = () => {
@@ -59,8 +60,7 @@ export function TipLayer() {
       document.removeEventListener('scroll', onScroll, true);
       document.removeEventListener('pointerout', onLeave, true);
       window.removeEventListener('blur', onDown);
-      pop.remove();
     };
   }, []);
-  return null;
+  return <div ref={popRef} className="tip-pop" aria-hidden="true" />;
 }
