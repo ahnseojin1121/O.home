@@ -26,7 +26,7 @@ export function PageTitle({ children, href, style }: {
     <h1 style={style} onClick={() => {
       const t = target || '/';
       if (t === pathname) refreshPage();   // 새로고침 아님 — 페이지만 처음 상태로 (v1.9)
-      else router.push(t);
+      else window.location.assign(t);
     }}>
       {custom ?? children}
     </h1>
