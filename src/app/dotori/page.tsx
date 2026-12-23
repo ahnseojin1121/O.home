@@ -42,14 +42,14 @@ function DotoriPageInner() {
 
   const query = q.trim().toLowerCase();
   const shown = items
-    .filter(it => (tab === 'all' ? it.status !== 'done' : it.status === tab)) // 완은 전체에서 숨김 (4.15)
+    .filter(it => (tab === 'all' ? true : it.status === tab))
     .filter(it => !query
       || it.name.toLowerCase().includes(query)
       || it.writer.toLowerCase().includes(query)
       || it.tags.some(t => t.toLowerCase().includes(query)));
 
   const countOf = (t: Tab) =>
-    items.filter(it => (t === 'all' ? it.status !== 'done' : it.status === t)).length;
+    items.filter(it => (t === 'all' ? true : it.status === t)).length;
 
   const setStatus = (id: string, s: DotoriStatus) =>
     setItems(items.map(x => (x.id === id ? { ...x, status: s } : x)));
