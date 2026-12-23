@@ -43,6 +43,7 @@ body{display:flex;flex-direction:column;height:100vh;overflow:hidden}
 .topbar{flex-shrink:0}
 #appMain{flex:1;overflow-y:auto;overflow-x:hidden;position:relative;scrollbar-gutter:stable} /* 스크롤바 유무로 콘텐츠가 좌우로 밀리지 않게 */
 body{
+  position:relative;isolation:isolate;
   font-family:var(--sans);color:var(--ink);letter-spacing:-.01em;
   font-weight:var(--fw-body,400);
   background:
@@ -50,12 +51,14 @@ body{
     linear-gradient(var(--bg-angle,180deg),var(--bg-g1) 0%,var(--bg-g2) 100%); /* 각도 = 환경설정 (v1.9) */
   background-attachment:fixed;
 }
-/* 배경 이미지 레이어 (v1.9) — 그라데이션 위·콘텐츠 아래, 블러는 가장자리 번짐 방지로 살짝 확장 */
+/* 배경 이미지 레이어 — body 배경 위, 실제 페이지 콘텐츠 아래에 표시 */
 body::before{
-  content:"";position:fixed;z-index:-1;inset:calc(var(--bg-blur,0px)*-2);
+  content:"";position:fixed;z-index:0;inset:calc(var(--bg-blur,8px)*-2);
   background-image:var(--bg-image,none);background-size:cover;background-position:center;
-  filter:blur(var(--bg-blur,0px));pointer-events:none;
+  filter:blur(var(--bg-blur,8px));pointer-events:none;
 }
+/* 배경 이미지가 위젯·페이지 콘텐츠를 덮지 않도록 콘텐츠를 별도 레이어로 */
+body>*{position:relative;z-index:1;}
 button{font-family:inherit;cursor:var(--cur-pointer,pointer);border:none;background:none;color:inherit}
 /* 브라우저 기본이 pointer인 요소도 커스텀 커서 변수 경유 (5.1 v1.9) */
 a,select,summary{cursor:var(--cur-pointer,pointer)}
