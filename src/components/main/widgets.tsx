@@ -1,7 +1,6 @@
 'use client';
 // 메인 위젯 렌더러 (4.0) — DIARY/LATEST/UPCOMING 등은 해당 기능(2·3차) 전까지 데모 데이터
 import React, { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
 import { WidgetConf, useMainStore, WIDGET_META, decoSlides } from '@/lib/mainStore';
 import { useAuth } from '@/lib/auth';
 import { boardEntries, useMenuSettings, buildMenu, canViewHref } from '@/lib/menuStore';
@@ -38,7 +37,6 @@ function useEditEvent(id: string, onOpen: () => void) {
 export function BannerWidget({ conf }: { conf: WidgetConf }) {
   const { isAdmin } = useAuth();
   const { editOn, updateWidget } = useMainStore();
-  const router = useRouter();
   const [cur, setCur] = useState(0);
   const [mngOpen, setMngOpen] = useState(false);
   useEditEvent(conf.id, () => setMngOpen(true));   // 편집모드 우클릭 → 설정 (v1.9)
@@ -101,7 +99,6 @@ export function BannerWidget({ conf }: { conf: WidgetConf }) {
 
 /* ---------- 메뉴리스트 (모바일 전용, 8장) ---------- */
 export function MenuListWidget() {
-  const router = useRouter();
   const [open, setOpen] = useState<string | null>(null);
   const [menuSet, , menuLoaded] = useMenuSettings(); // 메뉴 관리 (5.2) 반영
   const { boards, loaded: boardsLoaded } = useBoards(); // 다중 게시판 (5.2)
@@ -153,7 +150,6 @@ export function MemoWidget({ conf }: { conf: WidgetConf }) {
 
 /* ---------- DIARY (최근 일기 — 실데이터, 4.14) ---------- */
 export function DiaryWidget() {
-  const router = useRouter();
   const { user, isAdmin } = useAuth();
   const [posts] = useLocalList<DiaryPost>('ohome.diary.v1', DIARY_SEED);
   const [moods] = useLocalList<Mood>('ohome.moods.v1', MOOD_SEED);
@@ -321,7 +317,6 @@ export function TodoWidget({ conf }: { conf: WidgetConf }) {
 
 /* ---------- UPCOMING (다가오는 일정 — 스케줄러 실데이터, 4.12) ---------- */
 export function UpcomingWidget() {
-  const router = useRouter();
   const { user, isAdmin } = useAuth();
   const { st } = useSched();   // 인자 없이 = 모든 스케줄러 (v2.0 — 어느 것이든 다가오는 일정은 다가온다)
   /* 메뉴에서 비공개로 둔 스케줄러는 위젯에도 안 나온다 (v2.0).
@@ -443,7 +438,6 @@ function ContainImg({ fileRef, rounded }: { fileRef: string; rounded: boolean })
 export function DecoWidget({ conf }: { conf: WidgetConf }) {
   const { isAdmin } = useAuth();
   const { editOn } = useMainStore();
-  const router = useRouter();
   const [open, setOpen] = useState(false);
   const rounded = (conf.settings.rounded as boolean) ?? true;
   const fit = (conf.settings.fit as 'cover' | 'contain') ?? 'cover';   // 꽉 채움(잘림) / 비율 유지 (v1.9)
@@ -507,7 +501,6 @@ export function DecoWidget({ conf }: { conf: WidgetConf }) {
 
 /* ---------- 스티커 메모 미니보드 (4.6) — 읽기 전용 축소 보드, 클릭 시 /memo ---------- */
 export function MemoBoardWidget() {
-  const router = useRouter();
   const { user, isAdmin } = useAuth();
   const [memos] = useLocalList<StickyMemo>('ohome.memo.v1', MEMO_SEED);
   const [settings] = useMemoSettings();
@@ -539,7 +532,6 @@ export function MemoBoardWidget() {
    이름은 신청자 리스트와 **같은 규칙**으로 가린다 — 관리자만 전체, 나머지는 앞 몇 글자만.
    마감이 없는 신청은 「다가오는 마감」이 아니므로 넣지 않는다. 지난 마감도 뺀다. */
 export function ApplyWidget({ conf }: { conf: WidgetConf }) {
-  const router = useRouter();
   const { user, isAdmin } = useAuth();
   const { editOn, updateWidget } = useMainStore();
   // 메뉴에서 비공개로 둔 신청자 리스트는 위젯에도 안 나온다 (v2.0)
