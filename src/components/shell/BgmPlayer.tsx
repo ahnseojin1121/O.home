@@ -73,6 +73,7 @@ export function BgmPlayer() {
   const startedRef = useRef(false);     // 한 번이라도 실제 재생 시작됨 — 첫 재생은 loadVideoById 경로 필수
   const rootRef = useRef<HTMLDivElement>(null);
   const [dragPos, setDragPos] = useState<{ x: number; y: number } | null>(null);
+  const [positionLocked, setPositionLocked] = useState(false);
   const dragRef = useRef<{ x: number; y: number; left: number; top: number } | null>(null);
 
   // 사용자가 옮긴 위치는 이 브라우저에 저장해 다음 방문에도 유지한다.
@@ -83,11 +84,19 @@ export function BgmPlayer() {
         const p = JSON.parse(raw);
         if (Number.isFinite(p.x) && Number.isFinite(p.y)) setDragPos({ x: p.x, y: p.y });
       }
+      setPositionLocked(localStorage.getItem('ohome.bgm.positionLocked') === '1');
     } catch { /* 무시 */ }
   }, []);
 
+  const togglePositionLock = (e: React.MouseEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    const next = !positionLocked;
+    setPositionLocked(next);
+    try { localStorage.setItem('ohome.bgm.positionLocked', next ? '1' : '0'); } catch { /* 무시 */ }
+  };
+
   const startDrag = (e: React.PointerEvent<HTMLDivElement>) => {
-    if ((e.target as HTMLElement).closest('button,.vol,.bgm-list')) return;
+    if (positionLocked || (e.target as HTMLElement).closest('button,.vol,.bgm-list')) return;
     const el = rootRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
@@ -289,14 +298,15 @@ export function BgmPlayer() {
       ref={rootRef}
       className={`bgm ${folded ? 'folded' : ''} ${settings.position === 'bl' ? 'bgm-left' : ''}`}
       style={dragPos
-        ? { left: dragPos.x, top: dragPos.y, right: 'auto', bottom: 'auto', cursor: 'grab', touchAction: 'none' }
-        : settings.position === 'bl' ? { right: 'auto', left: 20, cursor: 'grab', touchAction: 'none' } : { cursor: 'grab', touchAction: 'none' }}
+        ? { left: dragPos.x, top: dragPos.y, right: 'auto', bottom: 'auto', cursor: positionLocked ? 'default' : 'grab', touchAction: positionLocked ? 'auto' : 'none' }
+        : settings.position === 'bl' ? { right: 'auto', left: 20, cursor: positionLocked ? 'default' : 'grab', touchAction: positionLocked ? 'auto' : 'none' } : { cursor: positionLocked ? 'default' : 'grab', touchAction: positionLocked ? 'auto' : 'none' }}
+      onContextMenu={togglePositionLock}
       onPointerDown={startDrag}
       onPointerMove={moveDrag}
       onPointerUp={endDrag}
       onPointerCancel={endDrag}
       onClick={() => { if (folded) setFold(false); }}
-      data-tip={folded ? '펼치기' : undefined}
+      data-tip={positionLocked ? '위치 고정됨 · 우클릭으로 해제' : folded ? '펼치기 · 우클릭으로 위치 고정' : '우클릭으로 위치 고정'}
     >
       {/* 숨겨진 유튜브 플레이어 */}
       <div style={{ position: 'absolute', width: 0, height: 0, overflow: 'hidden', opacity: 0, pointerEvents: 'none' }}>
