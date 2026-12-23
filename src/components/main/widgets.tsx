@@ -133,7 +133,7 @@ export function MemoWidget({ conf }: { conf: WidgetConf }) {
   const text = (conf.settings.text as string) ?? '';
   useEditEvent(conf.id, () => { setDraft(text); setOpen(true); });   // 편집모드 우클릭 → 설정 (v1.9)
   return (
-    <div className="panel widget memo-widget" style={{ cursor: isAdmin ? 'pointer' : undefined, background: 'rgba(255, 255, 255, 0.22)', backdropFilter: 'blur(8px)' }}
+    <div className="panel widget memo-widget" style={{ cursor: isAdmin ? 'pointer' : undefined, background: 'rgba(255, 255, 255, 0.5)', backdropFilter: 'blur(8px)' }}
       onClick={e => { if ((e.target as HTMLElement).closest('.modal-ov')) return; if (isAdmin && !editOn) { setDraft(text); setOpen(true); } }}>
       <h4>MEMO {isAdmin && <span className="more">관리 ›</span>}</h4>
       <p style={{ fontSize: 12, lineHeight: 1.7, color: '#3a3f47', whiteSpace: 'pre-line' }}>{text || '메모가 비어 있습니다'}</p>
@@ -255,7 +255,7 @@ export function DdayWidget({ conf }: { conf: WidgetConf }) {
   const dColor = conf.settings.color as string | undefined;
   useEditEvent(conf.id, () => setOpen(true));   // 편집모드 우클릭 → 설정 (v1.9)
   return (
-    <div className="panel widget dday-widget" style={{ cursor: isAdmin ? 'pointer' : undefined, background: 'rgba(255, 255, 255, 0.22)', backdropFilter: 'blur(8px)' }}
+    <div className="panel widget dday-widget" style={{ cursor: isAdmin ? 'pointer' : undefined, background: 'rgba(255, 255, 255, 0.5)', backdropFilter: 'blur(8px)' }}
       onClick={e => { if ((e.target as HTMLElement).closest('.modal-ov')) return; if (isAdmin && !editOn) setOpen(true); }}>
       <h4>D-DAY {isAdmin && <span className="more">관리 ›</span>}</h4>
       {items.map(it => {
