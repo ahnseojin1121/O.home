@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import type { Viewport } from 'next';
 import './globals.css';
 import { ThemeProvider } from '@/lib/ThemeProvider';
 import { AuthProvider } from '@/lib/auth';
@@ -28,6 +29,12 @@ import { siteMeta } from '@/lib/siteMeta';
  * 탭 제목은 화면이 뜬 뒤에 바꾸므로 그쪽에는 늘 기본값이 나갔다 —
  * 여기서 같은 설정을 한 번 읽어 제목을 맞춘다 (읽기 실패하면 기본값).
  */
+/** 모바일에서도 PC 웹 레이아웃을 그대로 사용 */
+export const viewport: Viewport = {
+  width: 1280,
+  initialScale: 1,
+};
+
 export async function generateMetadata(): Promise<Metadata> {
   const { title, subtitle, crawlDesc, favicon } = await siteMeta();
   // 크롤링 설명 문구 (v2.0 사용자 요청) — 환경설정에서 직접 지정 > 서브타이틀 > 기본 문구
