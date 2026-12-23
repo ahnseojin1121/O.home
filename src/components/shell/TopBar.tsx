@@ -3,7 +3,7 @@
 // 로고 클릭 = 메인 이동 (v1.5) · 상위 메뉴 클릭 = 첫 하위 페이지 이동 (v1.8)
 // 편집모드 중 페이지 이동 시도 → 종료 확인 모달 (v1.8)
 import React, { useEffect, useRef, useState } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { boardEntries, useMenuSettings, buildMenu } from '@/lib/menuStore';
 import { useBoards } from '@/lib/boardStore';
 import { useSections, sectionMenuEntries } from '@/lib/sectionStore';
@@ -29,7 +29,6 @@ const BellIcon = () => (
 export function TopBar() {
   const { user, isAdmin, logout } = useAuth();
   const { editOn, editAvailable, gridOn, setGridOn, toggleEdit, requestExit, guardNav } = useMainStore();
-  const router = useRouter();
   const pathname = usePathname();
   const toast = useToast();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -86,7 +85,9 @@ export function TopBar() {
     // 전부 같은 경로에 쿼리로 갈리므로, 기본 항목으로 돌아갈 수가 없었다.
     const cur = pathname + window.location.search;
     if (href === cur) { refreshPage(); return; }
-    router.push(href);
+    // 상단 메뉴 전환에서 주소만 바뀌고 화면이 갱신되지 않는 경우를 우회한다.
+    // 기존 사이트 주소를 유지한 채 현재 출처 안에서 해당 경로를 연다.
+    window.location.assign(href);
   };
 
   // 상위 메뉴 개수 무제한 (v1.9) — 바 폭을 넘치는 항목은 「⋯」 드롭다운으로 자동 이동 (priority+)
