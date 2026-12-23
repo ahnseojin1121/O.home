@@ -825,6 +825,8 @@ body.edit-on .main-grid{grid-template-columns:230px 1fr 260px}
    테두리는 --wg-bd-w 가 0px이라 켜기 전에는 그려지지 않는다(그림자만). */
 .widget{padding:16px;margin-bottom:14px;container-type:inline-size;overflow:hidden;
   background:var(--wg-bg);color:var(--wg-fg);border:var(--wg-bd-w) solid var(--wg-bd)}
+/* 모든 위젯의 바깥 모서리를 직각으로 통일 */
+.wgt .panel,.wgt .banner,.wgt .deco-wgt,.wgt .deco-wgt img{border-radius:0!important}
 .widget h4{font-size:calc(11.5px*var(--fs,1));letter-spacing:.12em;color:var(--wg-title);margin-bottom:11px;display:flex;justify-content:space-between;align-items:center;gap:8px;white-space:nowrap;overflow:hidden}
 .widget h4 .more{font-size:calc(10px*var(--fs,1));color:var(--wg-title);cursor:var(--cur-pointer,pointer);flex-shrink:0;white-space:nowrap}
 .main-grid .g2{align-items:start}
