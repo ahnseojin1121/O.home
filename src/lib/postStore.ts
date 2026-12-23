@@ -95,7 +95,7 @@ export const newId = () => Date.now().toString(36) + Math.random().toString(36).
  *  서버 모드에서는 저장할 때 이전/새 배열을 비교해 바뀐 행만 insert/update/delete 하고,
  *  다른 사람의 변경은 실시간 구독으로 받아 온다. (로컬 모드는 storage 이벤트로 탭 간 동기화)
  */
-export function useLocalList<T extends { id?: string }>(key: string, seed: T[]): [T[], (next: T[]) => void, boolean] {
+export function useLocalList<T extends { id?: string }>(key: string, seed: T[]): [T[], (next: T[]) => Promise<void>, boolean] {
   const server = isServerMode() && !!TABLE_OF[key];
   const table = TABLE_OF[key];
   // 서버 모드에선 시드를 화면에 내보내지 않는다 (v2.0 사용자 발견) — 서버 목록을 받아오기 전까지
@@ -142,15 +142,15 @@ export function useLocalList<T extends { id?: string }>(key: string, seed: T[]):
     return () => { alive = false; window.removeEventListener('storage', onStorage); };
   }, [key, server, table]);
 
-  const update = useCallback((next: T[]) => {
+  const update = useCallback(async (next: T[]): Promise<void> => {
     const prev = latest.current;
     // 이 시점 이전에 나간 fetch는 전부 낡은 것으로 표시 — 뒤늦게 도착해도 이 낙관적 갱신을 덮지 않는다
     const id = ++reqId.current;
     setList(next);            // 낙관적 반영 — 화면은 즉시 바뀐다
     latest.current = next;
     if (server) {
-      syncList(table, prev as unknown as { id: string }[], next as unknown as { id: string }[], currentUserId())
-        .catch(err => {
+      await syncList(table, prev as unknown as { id: string }[], next as unknown as { id: string }[], currentUserId())
+        .catch(async err => {
           // 실패하면 서버 상태로 되돌려 화면과 DB가 어긋난 채로 남지 않게 —
           // 되돌리기만 하면 "방금 쓴 게 스스로 사라지는" 것처럼 보이므로 이유도 함께 알린다 (v2.0)
           console.error('[ohome] 저장 실패', err);
@@ -160,7 +160,7 @@ export function useLocalList<T extends { id?: string }>(key: string, seed: T[]):
             }));
           } catch { /* 무시 */ }
           reqId.current = id;   // 이 복구 fetch는 유효한 최신 요청으로 인정
-          fetchList<T & { id: string }>(table)
+          await fetchList<T & { id: string }>(table)
             .then(rows => { if (id === reqId.current) { setList(rows); latest.current = rows; } })
             .catch(() => { /* 무시 */ });
         });
