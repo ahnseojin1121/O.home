@@ -140,6 +140,8 @@ export function MainStoreProvider({ children }: { children: React.ReactNode }) {
         const kept: WidgetConf[] = [];
         for (const w of parsed.widgets) {
           if ((w.type as string) === 'image') continue;
+          // 제거된 기능의 기존 위젯은 화면·위젯 추가 목록에서 제외한다. 저장 데이터는 유지한다.
+          if (w.type === 'upcoming' || w.type === 'memoboard') { removed.add(w.id); continue; }
           if (!w.enabled && !w.fixed) { removed.add(w.id); continue; }
           kept.push(w.enabled ? w : { ...w, enabled: true });
         }

@@ -614,10 +614,10 @@ export function renderWidget(conf: WidgetConf) {
     case 'latest': return <LatestWidget />;
     case 'dday': return <DdayWidget conf={conf} />;
     case 'todo': return <TodoWidget conf={conf} />;
-    case 'upcoming': return <UpcomingWidget />;
+    case 'upcoming': return null;
     case 'freetext': return <FreeTextWidget conf={conf} />;
     case 'deco': return <DecoWidget conf={conf} />;
-    case 'memoboard': return <MemoBoardWidget />;
+    case 'memoboard': return null;
     case 'apply': return <ApplyWidget conf={conf} />;
     default: return <div className="panel widget"><h4>{WIDGET_META[conf.type]?.title ?? conf.type}</h4></div>;
   }
