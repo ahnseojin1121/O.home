@@ -49,12 +49,12 @@ export default function TCharsPage() {
           return (
             <div key={c.id} className="panel tc-card" {...sort(i)}
               style={{ cursor: 'var(--cur-pointer,pointer)', ...(sort(i) as { style?: React.CSSProperties }).style }}
-              onClick={() => { if (!editOn) router.push(`/tchars/${c.id}`); }}>
+              onClick={() => { if (!editOn) window.location.assign(`/tchars/${c.id}`); }}>
               <div className="main" style={{ cursor: 'var(--cur-pointer,pointer)' }}>
                 <CroppedBlobImg fileRef={face?.imgId} crop={faceCrop(c, face)} ph={face?.ph ?? c.ph} />
                 {isAdmin && (
                   <div className="th-actions hv-actions">
-                    <button onClick={e => { e.stopPropagation(); router.push(`/tchars/${c.id}/edit`); }}>EDIT</button>
+                    <button onClick={e => { e.stopPropagation(); window.location.assign(`/tchars/${c.id}/edit`); }}>EDIT</button>
                     <button className="del" onClick={e => {
                       e.stopPropagation();
                       del.ask(`「${c.name}」를 삭제하시겠습니까?`, () => setTchars(tchars.filter(x => x.id !== c.id)));
