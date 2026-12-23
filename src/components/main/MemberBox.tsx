@@ -12,7 +12,7 @@ export function MemberBox() {
   const avatarSrc = useBlobUrl(user?.avatarUrl);
 
   return (
-    <div className="panel login-box" style={{ display: 'flex', flexDirection: 'column', background: 'color-mix(in srgb, var(--panel) 55%, transparent)', backdropFilter: 'blur(8px)' }}>
+    <div className="panel login-box" style={{ display: 'flex', flexDirection: 'column', background: 'rgba(255, 255, 255, 0.22)', backdropFilter: 'blur(8px)' }}>
       <h3>MEMBER</h3>
       {user ? (
         <>
