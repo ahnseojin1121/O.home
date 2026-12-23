@@ -72,6 +72,43 @@ export function BgmPlayer() {
   const readyRef = useRef(false);       // onReady 이후에만 playVideo가 실제 동작 (그 전엔 무시됨)
   const startedRef = useRef(false);     // 한 번이라도 실제 재생 시작됨 — 첫 재생은 loadVideoById 경로 필수
   const rootRef = useRef<HTMLDivElement>(null);
+  const [dragPos, setDragPos] = useState<{ x: number; y: number } | null>(null);
+  const dragRef = useRef<{ x: number; y: number; left: number; top: number } | null>(null);
+
+  // 사용자가 옮긴 위치는 이 브라우저에 저장해 다음 방문에도 유지한다.
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem('ohome.bgm.position');
+      if (raw) {
+        const p = JSON.parse(raw);
+        if (Number.isFinite(p.x) && Number.isFinite(p.y)) setDragPos({ x: p.x, y: p.y });
+      }
+    } catch { /* 무시 */ }
+  }, []);
+
+  const startDrag = (e: React.PointerEvent<HTMLDivElement>) => {
+    if ((e.target as HTMLElement).closest('button,.vol,.bgm-list')) return;
+    const el = rootRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    dragRef.current = { x: e.clientX, y: e.clientY, left: rect.left, top: rect.top };
+    e.currentTarget.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  };
+  const moveDrag = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragRef.current || !rootRef.current) return;
+    const el = rootRef.current;
+    const d = dragRef.current;
+    const x = Math.max(0, Math.min(window.innerWidth - el.offsetWidth, d.left + e.clientX - d.x));
+    const y = Math.max(0, Math.min(window.innerHeight - el.offsetHeight, d.top + e.clientY - d.y));
+    setDragPos({ x, y });
+  };
+  const endDrag = () => {
+    dragRef.current = null;
+    if (dragPos) {
+      try { localStorage.setItem('ohome.bgm.position', JSON.stringify(dragPos)); } catch { /* 무시 */ }
+    }
+  };
   const holderRef = useRef<HTMLDivElement>(null);
   const volRef = useRef<HTMLDivElement>(null);
   const idxRef = useRef(0);
@@ -251,7 +288,13 @@ export function BgmPlayer() {
     <div
       ref={rootRef}
       className={`bgm ${folded ? 'folded' : ''} ${settings.position === 'bl' ? 'bgm-left' : ''}`}
-      style={settings.position === 'bl' ? { right: 'auto', left: 20 } : undefined}
+      style={dragPos
+        ? { left: dragPos.x, top: dragPos.y, right: 'auto', bottom: 'auto', cursor: 'grab', touchAction: 'none' }
+        : settings.position === 'bl' ? { right: 'auto', left: 20, cursor: 'grab', touchAction: 'none' } : { cursor: 'grab', touchAction: 'none' }}
+      onPointerDown={startDrag}
+      onPointerMove={moveDrag}
+      onPointerUp={endDrag}
+      onPointerCancel={endDrag}
       onClick={() => { if (folded) setFold(false); }}
       data-tip={folded ? '펼치기' : undefined}
     >
