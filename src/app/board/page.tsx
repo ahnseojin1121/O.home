@@ -93,7 +93,7 @@ function BoardInner() {
         <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
           <SearchBar onSearch={v => { setQ(v); setPage(1); }} />
           {allow(board.permWrite) && !!user && (
-            <button className="btn btn-dark" onClick={() => router.push(`/board/write?b=${board.id}`)}>✎ WRITE</button>
+            <button className="btn btn-dark" onClick={() => window.location.assign(`/board/write?b=${board.id}`)}>✎ WRITE</button>
           )}
         </div>
       </div>
