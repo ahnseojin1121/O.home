@@ -2,7 +2,7 @@
 // 일반 게시판 목록 (4.2 / 5.2 다중 게시판) — 말머리 필터 · 검색 · 비밀글 마스킹 · 접기 표시 · 페이지네이션
 // ?b=<게시판 id> 로 게시판 구분 (없으면 기본 게시판) · 리스트 스킨: 기본형 / 티켓형 (5.2 v1.9)
 import React, { Suspense, useMemo, useState } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { useAuth } from '@/lib/auth';
 import {
   useLocalList, BOARD_SEED, Post, fmtDate,
@@ -26,7 +26,6 @@ function firstImage(body: string): string | null {
 }
 
 function BoardInner() {
-  const router = useRouter();
   const { user, isAdmin } = useAuth();
   const params = useSearchParams();
   const bid = params.get('b') ?? MAIN_BOARD_ID;
@@ -93,7 +92,7 @@ function BoardInner() {
         <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
           <SearchBar onSearch={v => { setQ(v); setPage(1); }} />
           {allow(board.permWrite) && !!user && (
-            <button className="btn btn-dark" onClick={() => router.push(`/board/write?b=${board.id}`)}>✎ WRITE</button>
+            <button className="btn btn-dark" onClick={() => window.location.assign(`/board/write?b=${board.id}`)}>✎ WRITE</button>
           )}
         </div>
       </div>
