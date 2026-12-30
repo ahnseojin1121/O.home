@@ -2,7 +2,7 @@
 // EditableDesc 주입
 // 그림백업게시판 (4.11) — 갤러리/리스트 토글 · 로그/단일 뱃지 · 접기 썸네일 블러
 import React, { Suspense, useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
+
 import { useAuth } from '@/lib/auth';
 import { useSectionParam, filterSection, sectionSetter, secQuery } from '@/lib/sectionStore';
 import { useLocalList, fmtDate } from '@/lib/postStore';
@@ -18,7 +18,6 @@ import { useMenuSettings } from '@/lib/menuStore';
 const FOLD_LABEL = { spoiler: '스포일러', adult: '수위 주의' };
 
 function BackupPageInner() {
-  const router = useRouter();
   const { user, isAdmin } = useAuth();
   const { editOn } = useMainStore();
   const [postsAll, setPostsAll] = useLocalList<BackupPost>('ohome.backup.v1', BACKUP_SEED);
@@ -63,7 +62,7 @@ function BackupPageInner() {
         </div>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
           <SearchBar onSearch={setQ} />
-          {user && <button className="btn btn-dark" onClick={() => router.push('/backup/write' + secQuery(sec.id))}>✎ WRITE</button>}
+          {user && <button className="btn btn-dark" onClick={() => window.location.assign('/backup/write' + secQuery(sec.id))}>✎ WRITE</button>}
         </div>
       </div>
 
