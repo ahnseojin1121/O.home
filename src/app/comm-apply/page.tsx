@@ -4,7 +4,7 @@
 // 드래그 정렬은 편집모드에서만 · 공개범위는 환경설정 > 커미션 탭
 // v2.0: 휴지통 — 끝난 신청을 한 번에 치우고, 보관 기간(환경설정 > 커미션) 동안은 되돌릴 수 있다.
 import React, { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
+
 import { useAuth } from '@/lib/auth';
 import { useMainStore } from '@/lib/mainStore';
 import { useLocalList } from '@/lib/postStore';
@@ -31,7 +31,6 @@ function LockIcon({ open }: { open?: boolean }) {
 }
 
 export default function CommApplyPage() {
-  const router = useRouter();
   const { user, isAdmin } = useAuth();
   const { editOn } = useMainStore();
   const toast = useToast();
@@ -184,7 +183,7 @@ export default function CommApplyPage() {
                     {statusLabel ? `「${statusLabel}」 ` : ''}{shown.length}건 휴지통으로
                   </button>
                 )}
-                <button className="btn btn-dark" onClick={() => router.push('/comm-apply/new')}>＋ ADD APPLICANT</button>
+                <button className="btn btn-dark" onClick={() => window.location.assign('/comm-apply/new')}>＋ ADD APPLICANT</button>
               </>
             ))}
         </div>
