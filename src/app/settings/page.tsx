@@ -31,7 +31,7 @@ import { FEATURES } from '@/lib/menu';
 import { SectionsBlock } from '@/components/settings/SectionList';
 import { useSections, sectionMenuEntries, MAIN_SEC, inSection } from '@/lib/sectionStore';
 import { useSiteDraft } from '@/lib/siteStore';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { useCursorSettings, CursorState, CURSOR_STATE_LABEL } from '@/lib/cursorStore';
 import { RelQuestionSet, RELQ_SEED, RELQ_KEY, CP_LABEL } from '@/lib/relqStore';
 import { SymbolInput } from '@/components/ui/SymbolInput';
@@ -1052,7 +1052,7 @@ function MemberPane() {
           <div key={m.id} style={{ display: 'flex', gap: 8, alignItems: 'center', padding: '6px 0', borderBottom: '1px solid var(--line)', flexWrap: 'wrap' }}>
             {/* 이름 클릭 → 회원 정보 페이지 (v1.9) */}
             <b style={{ fontSize: 12.5, cursor: 'var(--cur-pointer,pointer)' }} data-tip="회원 정보 보기"
-              onClick={() => router.push(`/members/${m.id}`)}>{m.nickname}</b>
+              onClick={() => window.location.assign(`/members/${m.id}`)}>{m.nickname}</b>
             {/* Firebase 계정 id(uid)는 28자라 줄에서 자리를 다 먹는다 — 앞 7자만, 전체는 툴팁으로 */}
             <small style={{ color: 'var(--faint)', fontSize: 10.5 }} data-tip={m.id.length > 7 ? m.id : undefined}>
               {m.id.length > 7 ? `${m.id.slice(0, 7)}…` : m.id}
@@ -2920,7 +2920,6 @@ function FontPane() {
 
 function SettingsInner() {
   const { isAdmin } = useAuth();
-  const router = useRouter();
   const params = useSearchParams();
   const [tab, setTabState] = useState<(typeof CATEGORIES)[number]>('디자인');
   // 탭별 주소 (v1.9 사용자 요청) — /settings?tab=… : 뒤로가기로 이전 탭 복귀, 회원 상세에서 돌아오기 등
@@ -2931,7 +2930,7 @@ function SettingsInner() {
   }, [urlTab]);
   const setTab = (t: (typeof CATEGORIES)[number]) => {
     setTabState(t);
-    router.push(`/settings?tab=${encodeURIComponent(t)}`);
+    window.location.assign(`/settings?tab=${encodeURIComponent(t)}`);
   };
 
   // 모바일에서는 환경설정 미제공 (v1.9 사용자 확정 — 수정할 정보량이 모바일에 맞지 않음)
