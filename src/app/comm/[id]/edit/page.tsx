@@ -1,7 +1,7 @@
 'use client';
 // 커미션 수정 (4.18) — 페이지형
 import React from 'react';
-import { useParams, useRouter } from 'next/navigation';
+import { useParams } from 'next/navigation';
 import { useAuth } from '@/lib/auth';
 import { useLocalList } from '@/lib/postStore';
 import { CommItem, COMM_SEED, useCommSettings } from '@/lib/commStore';
@@ -11,7 +11,6 @@ import { PageTitle } from '@/components/ui/PageText';
 
 export default function CommEditPage() {
   const { id } = useParams<{ id: string }>();
-  const router = useRouter();
   const { isAdmin } = useAuth();
   const toast = useToast();
   const [items, setItems, loaded] = useLocalList<CommItem>('ohome.comm.v1', COMM_SEED);
@@ -31,11 +30,11 @@ export default function CommEditPage() {
     <section className="page">
       <div className="page-head"><PageTitle>EDIT COMMISSION</PageTitle><p>{c.name}</p></div>
       <CommForm initial={c} settings={settings}
-        onCancel={() => router.push(`/comm/${c.id}`)}
+        onCancel={() => window.location.assign(`/comm/${c.id}`)}
         onSave={v => {
           setItems(items.map(x => (x.id === c.id ? { ...x, ...v } : x)));
           toast('저장되었습니다');
-          router.push(`/comm/${c.id}`);
+          window.location.assign(`/comm/${c.id}`);
         }} />
     </section>
   );
