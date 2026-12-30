@@ -2,7 +2,7 @@
 // 감상타래 (4.17) — 본 것·읽은 것의 감상을 트위터식 타래로.
 // 보기 2종(타래/리스트, 기본 보기는 환경설정) · 분류 필터 · 작품명 검색 · 이어쓰기 컴포저
 import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
-import { useRouter } from 'next/navigation';
+
 import { useAuth } from '@/lib/auth';
 import { useSectionParam, filterSection, sectionSetter, secQuery } from '@/lib/sectionStore';
 import { useLocalList, newId } from '@/lib/postStore';
@@ -56,7 +56,6 @@ function PostImgs({ p, onOpen }: { p: ThreadPost; onOpen: (ids: string[], idx: n
 }
 
 function ThreadsPageInner() {
-  const router = useRouter();
   const { user, isAdmin } = useAuth();
   const toast = useToast();
   const del = useConfirmDelete();
@@ -194,7 +193,7 @@ function ThreadsPageInner() {
           <SearchBar onSearch={setQ} />
           {isAdmin && (
             <button className="btn btn-dark" style={{ whiteSpace: 'nowrap' }}
-              onClick={() => router.push('/threads/new' + secQuery(sec.id))}>＋ NEW THREAD</button>
+              onClick={() => window.location.assign('/threads/new' + secQuery(sec.id))}>＋ NEW THREAD</button>
           )}
         </div>
       </div>
@@ -246,7 +245,7 @@ function ThreadsPageInner() {
                     {isAdmin && (
                       <div style={{ display: 'flex', gap: 6, marginTop: 8 }}>
                         <button className="btn btn-ghost" style={{ padding: '3px 10px', fontSize: 10.5 }}
-                          onClick={() => router.push(`/threads/${sel.id}/edit`)}>EDIT</button>
+                          onClick={() => window.location.assign(`/threads/${sel.id}/edit`)}>EDIT</button>
                         <button className="btn btn-ghost" style={{ padding: '3px 10px', fontSize: 10.5 }}
                           onClick={() => removeWork(sel)}>DELETE</button>
                       </div>
