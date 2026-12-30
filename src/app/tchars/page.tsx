@@ -1,7 +1,7 @@
 'use client';
 // TRPG 캐릭터 리스트 (v1.9 신규) — 1:1 대표 인장 카드 · 클릭 시 상세(표정 전환은 상세에서)
 import React, { useState } from 'react';
-import { useRouter } from 'next/navigation';
+
 import { useAuth } from '@/lib/auth';
 import { useLocalList } from '@/lib/postStore';
 import { TrpgChar, TCHAR_SEED, faceCrop } from '@/lib/tcharStore';
@@ -13,7 +13,6 @@ import { useMainStore } from '@/lib/mainStore';
 import { useCardSort, mergeOrder } from '@/lib/cardSort';
 
 export default function TCharsPage() {
-  const router = useRouter();
   const { isAdmin } = useAuth();
   const { editOn } = useMainStore();
   const del = useConfirmDelete();
@@ -39,7 +38,7 @@ export default function TCharsPage() {
         <EditableDesc k="tchars-desc" def="1:1 인장 카드 — 클릭하면 표정과 소개를 볼 수 있습니다" />
         <div className="head-actions">
           <SearchBar placeholder="이름·시나리오·룰·역할 검색" onSearch={setQ} />
-          {isAdmin && <button className="btn btn-dark" onClick={() => router.push('/tchars/new')}>＋ ADD</button>}
+          {isAdmin && <button className="btn btn-dark" onClick={() => window.location.assign('/tchars/new')}>＋ ADD</button>}
         </div>
       </div>
 
