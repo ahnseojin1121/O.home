@@ -2,7 +2,7 @@
 // 자관 수정 페이지 (4.5) — 이름/캐치프레이즈/유형/공개범위/폰트/썸네일. 멤버는 상세에서.
 // ?au=<AU id> 로 진입하면 그 AU의 일러·캐치프레이즈를 편집 (v1.9 — AU 선택 상태에서 EDIT)
 import React, { Suspense } from 'react';
-import { useParams, useRouter, useSearchParams } from 'next/navigation';
+import { useParams, useSearchParams } from 'next/navigation';
 import { useAuth } from '@/lib/auth';
 import { useLocalList } from '@/lib/postStore';
 import { Character, CHAR_SEED, Relation, REL_SEED } from '@/lib/charStore';
@@ -12,7 +12,6 @@ import { PageTitle, EditableDesc } from '@/components/ui/PageText';
 
 function RelEditInner() {
   const { id } = useParams<{ id: string }>();
-  const router = useRouter();
   const { isAdmin } = useAuth();
   const toast = useToast();
   const params = useSearchParams();
@@ -42,7 +41,7 @@ function RelEditInner() {
         auId={auObj?.id}
         myChars={chars.filter(c => c.own)}
         memberNames={Object.fromEntries(rel.members.map(m => [m.charId, chars.find(c => c.id === m.charId)?.name ?? m.charId]))}
-        onCancel={() => router.push(`/rels/${rel.id}`)}
+        onCancel={() => window.location.assign(`/rels/${rel.id}`)}
         onSave={v => {
           setRels(rels.map(r => (r.id === rel.id ? {
             ...r,
@@ -132,7 +131,7 @@ function RelEditInner() {
               }),
           } : r)));
           toast('저장되었습니다');
-          router.push(`/rels/${rel.id}`);
+          window.location.assign(`/rels/${rel.id}`);
         }}
       />
     </section>
