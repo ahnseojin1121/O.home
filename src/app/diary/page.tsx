@@ -2,7 +2,7 @@
 // 다이어리 (4.14) — 아코디언 목록: 제목+무드+날짜 한 줄, 클릭 시 그 자리에서 펼침 ·
 // 무드 필터 · 페이지네이션 · 공개범위(비공개는 관리자만)
 import React, { Suspense, useEffect, useMemo, useState } from 'react';
-import { useRouter } from 'next/navigation';
+
 import { useAuth } from '@/lib/auth';
 import { useSectionParam, filterSection, sectionSetter } from '@/lib/sectionStore';
 import { useLocalList } from '@/lib/postStore';
@@ -48,7 +48,6 @@ function DiaryBody({ p, onOpen }: { p: DiaryPost; onOpen: (ids: string[], idx: n
 }
 
 function DiaryPageInner() {
-  const router = useRouter();
   const { user, isAdmin } = useAuth();
   const [postsAll, setPostsAll, loaded] = useLocalList<DiaryPost>('ohome.diary.v1', DIARY_SEED);
   // 여러 개로 만든 섹션 (v2.0) — 주소의 ?s= 가 가리키는 것만 보여 준다
@@ -133,7 +132,7 @@ function DiaryPageInner() {
         </div>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
           <SearchBar placeholder="제목 검색" onSearch={v => { setQ(v); setPage(1); }} />
-          {isAdmin && <button className="btn btn-dark" onClick={() => router.push('/diary/write')}>＋ WRITE</button>}
+          {isAdmin && <button className="btn btn-dark" onClick={() => window.location.assign('/diary/write')}>＋ WRITE</button>}
         </div>
       </div>
 
@@ -163,7 +162,7 @@ function DiaryPageInner() {
                   {isAdmin && (
                     <div style={{ display: 'flex', gap: 6, justifyContent: 'flex-end', padding: '0 0 14px' }}>
                       <button className="btn btn-ghost" style={{ padding: '4px 11px', fontSize: 10.5 }}
-                        onClick={() => router.push(`/diary/${p.id}/edit`)}>EDIT</button>
+                        onClick={() => window.location.assign(`/diary/${p.id}/edit`)}>EDIT</button>
                       <button className="btn btn-ghost" style={{ padding: '4px 11px', fontSize: 10.5 }}
                         onClick={() => setDelFor(p)}>DELETE</button>
                     </div>
