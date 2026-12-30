@@ -2,7 +2,7 @@
 // 커미션 상세 (4.18) — 중앙 세리프 타이틀 + 뷰어(호버 화살표) + 썸네일 줄 +
 // 우측 정렬 가격/마감 기준/슬롯/문의 링크 + 격리 렌더 설명 + 커미션별 테마컬러
 import React, { useEffect, useMemo, useState } from 'react';
-import { useParams, useRouter } from 'next/navigation';
+import { useParams } from 'next/navigation';
 import { useHrefBlock } from '@/components/shell/MenuGuard';
 import { sectionHref, MAIN_SEC } from '@/lib/sectionStore';
 import { useAuth } from '@/lib/auth';
@@ -61,7 +61,6 @@ function StripCropModal({ fileRef, crop, onClose, onApply }: {
 
 export default function CommDetailPage() {
   const { id } = useParams<{ id: string }>();
-  const router = useRouter();
   const { isAdmin } = useAuth();
   const [items, setItems, loaded] = useLocalList<CommItem>('ohome.comm.v1', COMM_SEED);
   const [settings, , setLoaded] = useCommSettings();
@@ -122,7 +121,7 @@ export default function CommDetailPage() {
       <div className="page-head" style={{ marginBottom: 2 }}>
         <PageTitle style={{ visibility: 'hidden', height: 0, margin: 0 }}>{c.name}</PageTitle>
         <div className="head-actions">
-          {isAdmin && <button className="btn btn-dark" onClick={() => router.push(`/comm/${c.id}/edit`)}>EDIT</button>}
+          {isAdmin && <button className="btn btn-dark" onClick={() => window.location.assign(`/comm/${c.id}/edit`)}>EDIT</button>}
           {isAdmin && <button className="btn btn-dark" onClick={() => setDelAsk(true)}>DELETE</button>}
         </div>
       </div>
@@ -132,7 +131,7 @@ export default function CommDetailPage() {
       {/* 1. 커미션 이름 — 최상단 중앙 (4.18) */}
       <div className="cm-hero">
         <h2 style={{ fontFamily: familyOf(c.titleFontId), cursor: 'var(--cur-pointer,pointer)', userSelect: 'none' }}
-          data-tip="커미션 목록으로" onClick={() => router.push('/comm')}>{c.name}</h2>
+          data-tip="커미션 목록으로" onClick={() => window.location.assign('/comm')}>{c.name}</h2>
         {c.sub && <small>{c.sub}</small>}
         {badge && <div style={{ marginTop: 10 }}><span style={badgeStyle(badge, settings.badgeShape)}>{badge.label}</span></div>}
       </div>
@@ -223,7 +222,7 @@ export default function CommDetailPage() {
         body={`"${c.name}" — 삭제하면 복구할 수 없습니다. 신청자 리스트의 연결 표시는 해제됩니다.`}
         onClose={() => setDelAsk(false)}
         buttons={[
-          { label: 'DELETE', kind: 'accent', onClick: () => { setItems(items.filter(x => x.id !== c.id)); router.push('/comm'); } },
+          { label: 'DELETE', kind: 'accent', onClick: () => { setItems(items.filter(x => x.id !== c.id)); window.location.assign('/comm'); } },
           { label: 'CANCEL', kind: 'ghost', onClick: () => setDelAsk(false) },
         ]} />
     </section>
