@@ -4,7 +4,7 @@
 // 관리자: 멤버 추가(내/상대 캐릭터) · 타임라인 항목 추가 · 질문 추가
 import React, { useEffect, useMemo, useState, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { useParams, useRouter } from 'next/navigation';
+import { useParams } from 'next/navigation';
 import { useAuth } from '@/lib/auth';
 import { useTheme } from '@/lib/ThemeProvider';
 import { useLocalList, newId } from '@/lib/postStore';
@@ -224,7 +224,6 @@ function EmptyCard({ isAdmin, onAdd }: { isAdmin: boolean; onAdd: () => void }) 
 
 export default function RelDetailPage() {
   const { id } = useParams<{ id: string }>();
-  const router = useRouter();
   const { user, isAdmin } = useAuth();
   const toast = useToast();
   const { familyOf } = useFonts();
@@ -787,7 +786,7 @@ export default function RelDetailPage() {
         <div className="rel-admin-actions">
           {/* AU 선택 중이면 그 AU의 일러·캐치프레이즈를 편집 (v1.9) */}
           <button className="btn btn-dark" style={{ height: 30, padding: '0 13px', fontSize: 11 }}
-            onClick={() => router.push(`/rels/${rel.id}/edit${isBaseAu ? '' : `?au=${au!.id}`}`)}>
+            onClick={() => window.location.assign(`/rels/${rel.id}/edit${isBaseAu ? '' : `?au=${au!.id}`}`)}>
             {isBaseAu ? 'EDIT' : `EDIT ${au!.label}`}
           </button>
           {/* AU를 보는 중이면 지워지는 것도 그 AU다 (v2.0 사용자 발견 — 자관이 통째로 지워졌다).
@@ -825,7 +824,7 @@ export default function RelDetailPage() {
             setRels(rels.filter(r => r.id !== rel.id));
             // 자관에 달렸던 문답 답변도 함께 (v2.0 — 따로 저장이라 남기면 주인 없는 줄이 된다)
             setQaRows(qaRows.filter(r => r.relId !== rel.id));
-            router.push('/rels');
+            window.location.assign('/rels');
           } },
           { label: 'CANCEL', kind: 'ghost', onClick: () => setDelAsk(false) },
         ]} />
@@ -870,7 +869,7 @@ export default function RelDetailPage() {
                 auUnregistered={auUnregOf(pairSlots[0].charId)}
                 side="l" onMoveSide={() => moveSide(pairSlots[0]!.charId)}
                 onFaceCrop={ref => setFaceEdit({ charId: pairSlots[0]!.charId, ref, crop: pairSlots[0]!.faceCrop })}
-                onGo={() => router.push(charHref(pairSlots[0]!.charId))}
+                onGo={() => window.location.assign(charHref(pairSlots[0]!.charId))}
                 onRemove={() => removeMember(pairSlots[0]!.charId)} />
             : <EmptyCard isAdmin={isAdmin} onAdd={() => setMemberOpen(true)} />}
           <div className={`rel-center ${single ? 'one-mode' : ''}`}
@@ -932,7 +931,7 @@ export default function RelDetailPage() {
                 auUnregistered={auUnregOf(pairSlots[1].charId)}
                 side="r" onMoveSide={() => moveSide(pairSlots[1]!.charId)}
                 onFaceCrop={ref => setFaceEdit({ charId: pairSlots[1]!.charId, ref, crop: pairSlots[1]!.faceCrop })}
-                onGo={() => router.push(charHref(pairSlots[1]!.charId))}
+                onGo={() => window.location.assign(charHref(pairSlots[1]!.charId))}
                 onRemove={() => removeMember(pairSlots[1]!.charId)} />
             : <EmptyCard isAdmin={isAdmin} onAdd={() => setMemberOpen(true)} />}
         </div>
@@ -946,7 +945,7 @@ export default function RelDetailPage() {
               const unreg = auUnregOf(m.charId);
               return (
                 <div key={m.charId} className="mrow" style={{ ['--cc' as string]: rgbTriple(c.color) }}
-                  onClick={() => router.push(charHref(m.charId))}>
+                  onClick={() => window.location.assign(charHref(m.charId))}>
                   <div className={`face ph ${c.thumbClass}`}>
                     {!unreg && (c.arts?.[0] ?? c.thumbId) && (
                       <CroppedBlobImg fileRef={c.arts?.[0] ?? c.thumbId} crop={c.thumbCrop} ph={c.thumbClass} />
@@ -1218,9 +1217,9 @@ export default function RelDetailPage() {
       {/* 역극 · 로그 연동 리스트 (4.5) — 역극: 내 참여 방 + 공개 전환된 완결 방 */}
       <div className="g2" style={{ marginTop: 16 }}>
         <div className="panel widget" style={{ margin: 0 }}>
-          <h4>역극 <span className="more" onClick={() => router.push('/rp')}>더보기 ›</span></h4>
+          <h4>역극 <span className="more" onClick={() => window.location.assign('/rp')}>더보기 ›</span></h4>
           {relRooms.length > 0 ? relRooms.map(rm => (
-            <div key={rm.id} className="dday-row" style={{ cursor: 'var(--cur-pointer,pointer)' }} onClick={() => router.push('/rp')}>
+            <div key={rm.id} className="dday-row" style={{ cursor: 'var(--cur-pointer,pointer)' }} onClick={() => window.location.assign('/rp')}>
               <span>{rm.title}</span>
               <b style={{ fontSize: 11, color: 'var(--faint)' }}>
                 {rm.status === 'done' ? (rm.isPublic ? '완결 · 공개' : '완결') : '진행중'}
@@ -1231,9 +1230,9 @@ export default function RelDetailPage() {
           )}
         </div>
         <div className="panel widget" style={{ margin: 0 }}>
-          <h4>로그 <span className="more" onClick={() => router.push('/trpg')}>더보기 ›</span></h4>
+          <h4>로그 <span className="more" onClick={() => window.location.assign('/trpg')}>더보기 ›</span></h4>
           {relLogs.length > 0 ? relLogs.map(l => (
-            <div key={l.id} className="dday-row" style={{ cursor: 'var(--cur-pointer,pointer)' }} onClick={() => router.push(`/trpg/${l.id}`)}>
+            <div key={l.id} className="dday-row" style={{ cursor: 'var(--cur-pointer,pointer)' }} onClick={() => window.location.assign(`/trpg/${l.id}`)}>
               {/* 번호 없이 제목만 — 연동 리스트에서는 순번이 의미가 없다 (사용자 확정) */}
               <span>{l.title}</span>
               <b style={{ fontSize: 11, color: 'var(--faint)' }}>{l.date?.replace(/-/g, '.') ?? ''}</b>
