@@ -1,7 +1,7 @@
 'use client';
 // 캐릭터 등록 페이지 (4.4) — 전용 페이지 (모달 아님)
 import React from 'react';
-import { useRouter } from 'next/navigation';
+
 import { useAuth } from '@/lib/auth';
 import { useLocalList } from '@/lib/postStore';
 import { Character, CHAR_SEED } from '@/lib/charStore';
@@ -10,7 +10,6 @@ import { useToast } from '@/components/ui/Toast';
 import { PageTitle, EditableDesc } from '@/components/ui/PageText';
 
 export default function CharNewPage() {
-  const router = useRouter();
   const { isAdmin } = useAuth();
   const toast = useToast();
   const [chars, setChars, loaded] = useLocalList<Character>('ohome.chars.v1', CHAR_SEED);
@@ -33,11 +32,11 @@ export default function CharNewPage() {
       <CharEditForm
         initial={null}
         existingIds={chars.map(c => c.id)}
-        onCancel={() => router.push('/chars')}
+        onCancel={() => window.location.assign('/chars')}
         onSave={c => {
           setChars([...chars, c]);
           toast('캐릭터가 등록되었습니다');
-          router.push(`/chars/${c.id}`);
+          window.location.assign(`/chars/${c.id}`);
         }}
       />
     </section>
