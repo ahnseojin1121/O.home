@@ -1,7 +1,7 @@
 'use client';
 // 자관 등록 페이지 (4.5) — 상대 캐릭터는 등록 후 상세에서 추가
 import React from 'react';
-import { useRouter } from 'next/navigation';
+
 import { useAuth } from '@/lib/auth';
 import { useLocalList, newId } from '@/lib/postStore';
 import { Character, CHAR_SEED, Relation, REL_SEED, RelMember } from '@/lib/charStore';
@@ -10,7 +10,6 @@ import { useToast } from '@/components/ui/Toast';
 import { PageTitle, EditableDesc } from '@/components/ui/PageText';
 
 export default function RelNewPage() {
-  const router = useRouter();
   const { isAdmin } = useAuth();
   const toast = useToast();
   const [rels, setRels, loaded] = useLocalList<Relation>('ohome.rels.v1', REL_SEED);
@@ -35,7 +34,7 @@ export default function RelNewPage() {
         initial={null}
         myChars={chars.filter(c => c.own)}
         existingIds={rels.map(r => r.id)}
-        onCancel={() => router.push('/rels')}
+        onCancel={() => window.location.assign('/rels')}
         onSave={v => {
           // 팔레트는 캐릭터 쪽을 상세에서 그대로 읽는다 — 여기서 복사해 두면 나중에 캐릭터 색을
           // 바꿔도 자관이 따라오지 않는다 (v2.0 — 상세 페이지와 같은 규칙으로 통일)
@@ -60,7 +59,7 @@ export default function RelNewPage() {
           };
           setRels([...rels, rel]);
           toast('자관이 등록되었습니다 — 상대 캐릭터·한마디 등은 상세에서 이어서');
-          router.push(`/rels/${rel.id}`);
+          window.location.assign(`/rels/${rel.id}`);
         }}
       />
     </section>
