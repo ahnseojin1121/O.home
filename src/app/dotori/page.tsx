@@ -1,7 +1,7 @@
 'use client';
 // TRPG 도토리 (4.15) — 시나리오 위시리스트 · 4열 카드 그리드 · 상태 필터 탭 · 카드에서 상태 전환
 import React, { Suspense, useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
+
 import { useAuth } from '@/lib/auth';
 import { useSectionParam, filterSection, sectionSetter, secQuery } from '@/lib/sectionStore';
 import { useLocalList } from '@/lib/postStore';
@@ -19,7 +19,6 @@ import { useCardSort, mergeOrder } from '@/lib/cardSort';
 type Tab = 'all' | DotoriStatus;
 
 function DotoriPageInner() {
-  const router = useRouter();
   const { isAdmin } = useAuth();
   const [itemsAll, setItemsAll, loaded] = useLocalList<DotoriItem>('ohome.dotori.v1', DOTORI_SEED);
   // 여러 개로 만든 섹션 (v2.0) — 주소의 ?s= 가 가리키는 것만 보여 준다
@@ -96,7 +95,7 @@ function DotoriPageInner() {
         </div>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
           <SearchBar placeholder="시나리오·라이터·태그 검색" onSearch={setQ} />
-          {isAdmin && <button className="btn btn-dark" onClick={() => router.push('/dotori/new' + secQuery(sec.id))}>＋ ADD</button>}
+          {isAdmin && <button className="btn btn-dark" onClick={() => window.location.assign('/dotori/new' + secQuery(sec.id))}>＋ ADD</button>}
         </div>
       </div>
 
