@@ -1,7 +1,7 @@
 'use client';
 // 커미션 리스트 (4.18) — 3열 갤러리 · 갤러리 단위 썸네일 비율 · 상태 뱃지 · 전체 슬롯 표시
 import React, { Suspense, useState } from 'react';
-import { useRouter } from 'next/navigation';
+
 import { useAuth } from '@/lib/auth';
 import { useSectionParam, filterSection, sectionSetter, secQuery } from '@/lib/sectionStore';
 import { useLocalList } from '@/lib/postStore';
@@ -16,7 +16,6 @@ import { useMainStore } from '@/lib/mainStore';
 import { useCardSort, mergeOrder } from '@/lib/cardSort';
 
 function CommListPageInner() {
-  const router = useRouter();
   const { isAdmin } = useAuth();
   const { editOn } = useMainStore();
   const [itemsAll, setItemsAll, loaded] = useLocalList<CommItem>('ohome.comm.v1', COMM_SEED);
@@ -58,7 +57,7 @@ function CommListPageInner() {
           </Tip>
           <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
             <SearchBar placeholder="커미션 검색" onSearch={setQ} />
-            {isAdmin && <button className="btn btn-dark" onClick={() => router.push('/comm/new' + secQuery(sec.id))}>＋ ADD COMMISSION</button>}
+            {isAdmin && <button className="btn btn-dark" onClick={() => window.location.assign('/comm/new' + secQuery(sec.id))}>＋ ADD COMMISSION</button>}
           </div>
         </div>
       </div>
