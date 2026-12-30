@@ -2,7 +2,7 @@
 // 게시판 글쓰기/수정 (4.2 / 5.2 다중 게시판) — MD/HTML 모드 선택 + 실시간 미리보기 + 접기/비밀글/공지 설정
 // ?edit=<글 id> 로 진입하면 수정 모드 (작성자·관리자만)
 import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { useAuth } from '@/lib/auth';
 import { useLocalList, BOARD_SEED, Post, newId, FoldType } from '@/lib/postStore';
 import { useBoards, boardHref, MAIN_BOARD_ID } from '@/lib/boardStore';
@@ -14,7 +14,6 @@ import { useToast } from '@/components/ui/Toast';
 import { PageTitle, EditableDesc } from '@/components/ui/PageText';
 
 function WriteInner() {
-  const router = useRouter();
   const { user, isAdmin } = useAuth();
   const toast = useToast();
   const params = useSearchParams();
@@ -95,7 +94,7 @@ function WriteInner() {
         thumbSrc, thumbCrop,
       } : p)));
       toast('수정되었습니다');
-      router.push(`/board/${editing.id}`);
+      window.location.assign(`/board/${editing.id}`);
       return;
     }
     const p: Post = {
@@ -110,7 +109,7 @@ function WriteInner() {
     };
     setPosts([p, ...posts]);
     toast('등록되었습니다');
-    router.push(`/board/${p.id}`);
+    window.location.assign(`/board/${p.id}`);
   };
 
   return (
@@ -203,7 +202,7 @@ function WriteInner() {
           </div>
           <div className="form-actions">
             <button className="btn btn-onbk"
-              onClick={() => router.push(editing ? `/board/${editing.id}` : boardHref(board.id))}>CANCEL</button>
+              onClick={() => window.location.assign(editing ? `/board/${editing.id}` : boardHref(board.id))}>CANCEL</button>
             <button className="btn btn-accent" onClick={post}>{editing ? 'SAVE' : 'POST'}</button>
           </div>
         </div>
