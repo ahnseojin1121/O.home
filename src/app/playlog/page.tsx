@@ -2,7 +2,7 @@
 // TRPG 플레이기록 (4.16) — 표 형식 · Date 정렬 · 검색 · 페이지네이션 ·
 // Url 열은 클립 픽토그램(새 탭) · 로그 연결 시 Playtime 클릭으로 로그 이동
 import React, { Suspense, useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
+
 import { useAuth } from '@/lib/auth';
 import { useSectionParam, filterSection, sectionSetter, secQuery } from '@/lib/sectionStore';
 import { useLocalList } from '@/lib/postStore';
@@ -26,7 +26,6 @@ function ClipIcon() {
 }
 
 function PlaylogPageInner() {
-  const router = useRouter();
   const { isAdmin } = useAuth();
   const [recordsAll, setRecordsAll, loaded] = useLocalList<PlayRecord>('ohome.playlog.v1', PLAYLOG_SEED);
   // 여러 개로 만든 섹션 (v2.0) — 주소의 ?s= 가 가리키는 것만 보여 준다
@@ -87,7 +86,7 @@ function PlaylogPageInner() {
         <EditableDesc k="playlog-desc" def="다녀온 세션 기록 — 표 형식" />
         <div className="head-actions">
           <SearchBar placeholder="시나리오·라이터·동행 검색" onSearch={v => { setQ(v); setPage(1); }} />
-          {isAdmin && <button className="btn btn-dark" onClick={() => router.push('/playlog/new' + secQuery(sec.id))}>＋ ADD RECORD</button>}
+          {isAdmin && <button className="btn btn-dark" onClick={() => window.location.assign('/playlog/new' + secQuery(sec.id))}>＋ ADD RECORD</button>}
         </div>
       </div>
 
