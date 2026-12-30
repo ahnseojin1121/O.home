@@ -1,7 +1,7 @@
 'use client';
 // 신청자 수정 (4.18) — 페이지형 · 삭제 포함
 import React, { useState } from 'react';
-import { useParams, useRouter } from 'next/navigation';
+import { useParams } from 'next/navigation';
 import { useAuth } from '@/lib/auth';
 import { useLocalList } from '@/lib/postStore';
 import { Applicant, APPLY_SEED, CommItem, COMM_SEED, useCommSettings } from '@/lib/commStore';
@@ -12,7 +12,6 @@ import { PageTitle } from '@/components/ui/PageText';
 
 export default function ApplicantEditPage() {
   const { id } = useParams<{ id: string }>();
-  const router = useRouter();
   const { isAdmin } = useAuth();
   const toast = useToast();
   const [apps, setApps, loaded] = useLocalList<Applicant>('ohome.commapply.v1', APPLY_SEED);
@@ -39,17 +38,17 @@ export default function ApplicantEditPage() {
         </div>
       </div>
       <ApplicantForm initial={a} comms={comms} settings={settings}
-        onCancel={() => router.push('/comm-apply')}
+        onCancel={() => window.location.assign('/comm-apply')}
         onSave={v => {
           setApps(apps.map(x => (x.id === a.id ? { ...x, ...v } : x)));
           toast('저장되었습니다');
-          router.push('/comm-apply');
+          window.location.assign('/comm-apply');
         }} />
       <ConfirmModal open={delAsk} title="신청을 삭제하시겠습니까?"
         body={`"${a.name}" — 삭제하면 복구할 수 없습니다.`}
         onClose={() => setDelAsk(false)}
         buttons={[
-          { label: 'DELETE', kind: 'accent', onClick: () => { setApps(apps.filter(x => x.id !== a.id)); router.push('/comm-apply'); } },
+          { label: 'DELETE', kind: 'accent', onClick: () => { setApps(apps.filter(x => x.id !== a.id)); window.location.assign('/comm-apply'); } },
           { label: 'CANCEL', kind: 'ghost', onClick: () => setDelAsk(false) },
         ]} />
     </section>
