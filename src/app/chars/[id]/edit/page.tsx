@@ -3,7 +3,7 @@
 // ?au=<relId:auId> 로 진입하면 그 AU 전용 프로필 편집 (v1.9 사용자 확정) —
 // 아예 새 프로필처럼 이름·스펙·아트·탭 전부 그 AU만의 값으로 작성. base는 건드리지 않음.
 import React, { Suspense } from 'react';
-import { useParams, useRouter, useSearchParams } from 'next/navigation';
+import { useParams, useSearchParams } from 'next/navigation';
 import { useAuth } from '@/lib/auth';
 import { useLocalList } from '@/lib/postStore';
 import { Character, CHAR_SEED, charGrant, charWithAu, Relation, REL_SEED } from '@/lib/charStore';
@@ -13,7 +13,6 @@ import { PageTitle, EditableDesc } from '@/components/ui/PageText';
 
 function CharEditInner() {
   const { id } = useParams<{ id: string }>();
-  const router = useRouter();
   const { user, isAdmin } = useAuth();
   const toast = useToast();
   const params = useSearchParams();
@@ -64,7 +63,7 @@ function CharEditInner() {
       <CharEditForm
         initial={formInitial}
         auMode={!!auKey}
-        onCancel={() => router.push(back)}
+        onCancel={() => window.location.assign(back)}
         onSave={c => {
           if (auKey) {
             // AU 프로필 스냅샷 저장 — base 필드는 그대로, auProfiles[auKey]만 폼 값 전체로
@@ -89,7 +88,7 @@ function CharEditInner() {
             setChars(chars.map(x => (x.id === c.id ? { ...x, ...c } : x)));
             toast('저장되었습니다');
           }
-          router.push(back);
+          window.location.assign(back);
         }}
       />
     </section>
