@@ -1,7 +1,7 @@
 'use client';
 // 신청 상세 (4.18) — 마감일·상태·신청 정보 + 내용(권한자만) + 제출 신청서 HTML(격리 렌더) · 수정/삭제
 import React, { useEffect, useMemo, useState } from 'react';
-import { useParams, useRouter } from 'next/navigation';
+import { useParams } from 'next/navigation';
 import { useAuth } from '@/lib/auth';
 import { useLocalList } from '@/lib/postStore';
 import {
@@ -15,7 +15,6 @@ import { PageTitle, EditableDesc } from '@/components/ui/PageText';
 
 export default function ApplicantDetailPage() {
   const { id } = useParams<{ id: string }>();
-  const router = useRouter();
   const { user, isAdmin } = useAuth();
   const [apps, setApps, loaded] = useLocalList<Applicant>('ohome.commapply.v1', APPLY_SEED);
   const [comms] = useLocalList<CommItem>('ohome.comm.v1', COMM_SEED);
@@ -62,7 +61,7 @@ export default function ApplicantDetailPage() {
         <PageTitle>APPLICANT</PageTitle>
         <EditableDesc k="commapply-detail-desc" def="신청 상세" />
         <div className="head-actions">
-          {isAdmin && <button className="btn btn-dark" onClick={() => router.push(`/comm-apply/${a.id}/edit`)}>EDIT</button>}
+          {isAdmin && <button className="btn btn-dark" onClick={() => window.location.assign(`/comm-apply/${a.id}/edit`)}>EDIT</button>}
           {isAdmin && <button className="btn btn-dark" onClick={() => setDelAsk(true)}>DELETE</button>}
         </div>
       </div>
@@ -101,7 +100,7 @@ export default function ApplicantDetailPage() {
             <div style={{ display: 'flex', gap: 10 }}>
               <b style={{ minWidth: 76, color: 'var(--faint)', fontWeight: 600 }}>커미션</b>
               <span style={{ color: 'var(--accent)', cursor: 'var(--cur-pointer,pointer)', fontWeight: 600 }}
-                onClick={() => router.push(`/comm/${comm.id}`)}>{comm.name} ›</span>
+                onClick={() => window.location.assign(`/comm/${comm.id}`)}>{comm.name} ›</span>
             </div>
           )}
         </div>
@@ -140,7 +139,7 @@ export default function ApplicantDetailPage() {
         body={`"${isAdmin ? a.name : maskName(a.name, a.nameOpen ?? 1)}" — 삭제하면 복구할 수 없습니다.`}
         onClose={() => setDelAsk(false)}
         buttons={[
-          { label: 'DELETE', kind: 'accent', onClick: () => { setApps(apps.filter(x => x.id !== a.id)); router.push('/comm-apply'); } },
+          { label: 'DELETE', kind: 'accent', onClick: () => { setApps(apps.filter(x => x.id !== a.id)); window.location.assign('/comm-apply'); } },
           { label: 'CANCEL', kind: 'ghost', onClick: () => setDelAsk(false) },
         ]} />
     </section>
