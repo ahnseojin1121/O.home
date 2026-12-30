@@ -1,7 +1,7 @@
 'use client';
 // 게시글 상세 (4.2) — 본문 렌더(격리 새니타이즈) · 접기 · 댓글+대댓글
 import React, { useMemo, useState } from 'react';
-import { useParams, useRouter } from 'next/navigation';
+import { useParams } from 'next/navigation';
 import { useHrefBlock } from '@/components/shell/MenuGuard';
 import { extraBoardHref } from '@/lib/menuStore';
 import { useAuth } from '@/lib/auth';
@@ -21,7 +21,6 @@ const FOLD_LABEL = { spoiler: '스포일러 주의', adult: '수위 주의' };
 
 export default function BoardDetailPage() {
   const { id } = useParams<{ id: string }>();
-  const router = useRouter();
   const { user, isAdmin } = useAuth();
   const toast = useToast();
   const [posts, setPosts, loaded] = useLocalList<Post>('ohome.board.v1', BOARD_SEED);
@@ -140,7 +139,7 @@ export default function BoardDetailPage() {
         <div className="head-actions">
           {/* 수정은 작성자 본인만 — 관리자도 타인 글은 삭제만 (v1.9) */}
           {isAuthor && (
-            <button className="btn btn-dark" onClick={() => router.push(`/board/write?edit=${post.id}`)}>EDIT</button>
+            <button className="btn btn-dark" onClick={() => window.location.assign(`/board/write?edit=${post.id}`)}>EDIT</button>
           )}
           {canManage && (
             <button className="btn btn-dark" onClick={() => setDelAsk(true)}>DELETE</button>
@@ -225,7 +224,7 @@ export default function BoardDetailPage() {
             setPosts(posts.filter(p => p.id !== post.id));
             // 글에 딸린 댓글도 함께 지운다 — 따로 저장되므로 남겨 두면 주인 없는 줄이 된다 (v2.0)
             setCmtRows(cmtRows.filter(c => !(c.target === 'post' && c.targetId === post.id)));
-            router.push(boardHref(board.id));
+            window.location.assign(boardHref(board.id));
           } },
           { label: 'CANCEL', kind: 'ghost', onClick: () => setDelAsk(false) },
         ]} />
