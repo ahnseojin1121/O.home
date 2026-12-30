@@ -2,7 +2,7 @@
 // EditableDesc 주입
 // 캐릭터 리스트 (4.4) — 한 줄 5개 · 3:4 썸네일(크롭 반영) · 전용 폰트 · ＋ ADD CHARACTER
 import React, { useState } from 'react';
-import { useRouter } from 'next/navigation';
+
 import { useAuth } from '@/lib/auth';
 import { useLocalList } from '@/lib/postStore';
 import { Character, CHAR_SEED } from '@/lib/charStore';
@@ -15,7 +15,6 @@ import { useMainStore } from '@/lib/mainStore';
 import { useCardSort, mergeOrder } from '@/lib/cardSort';
 
 export default function CharsPage() {
-  const router = useRouter();
   const { isAdmin } = useAuth();
   const toast = useToast();
   const { editOn } = useMainStore();
@@ -37,7 +36,7 @@ export default function CharsPage() {
         <EditableDesc k="chars-desc" def="운영자의 자캐 목록 · 3:4 두상 썸네일 · 클릭 시 프로필로 이동" />
         <div className="head-actions">
           <SearchBar onSearch={setQ} />
-          {isAdmin && <button className="btn btn-dark" onClick={() => router.push('/chars/new')}>＋ ADD CHARACTER</button>}
+          {isAdmin && <button className="btn btn-dark" onClick={() => window.location.assign('/chars/new')}>＋ ADD CHARACTER</button>}
         </div>
       </div>
       <div className="g5 chars-grid">
