@@ -2,7 +2,7 @@
 // EditableDesc 주입
 // 자관 리스트 (4.5) — 4:3 가로 썸네일 · 공개범위 3단계 · 멤버 색 점
 import React, { useState } from 'react';
-import { useRouter } from 'next/navigation';
+
 import { useAuth } from '@/lib/auth';
 import { useLocalList } from '@/lib/postStore';
 import { Relation, REL_SEED, Character, CHAR_SEED } from '@/lib/charStore';
@@ -14,7 +14,6 @@ import { useMainStore } from '@/lib/mainStore';
 import { useCardSort, mergeOrder } from '@/lib/cardSort';
 
 export default function RelsPage() {
-  const router = useRouter();
   const { user, isAdmin } = useAuth();
   const toast = useToast();
   const { editOn } = useMainStore();
@@ -37,7 +36,7 @@ export default function RelsPage() {
         <EditableDesc k="rels-desc" def="자관 목록 · 4:3 가로 썸네일 · 공개범위: 전체공개/멤버공개/나만보기" />
         <div className="head-actions">
           <SearchBar onSearch={setQ} />
-          {isAdmin && <button className="btn btn-dark" onClick={() => router.push('/rels/new')}>＋ ADD RELATION</button>}
+          {isAdmin && <button className="btn btn-dark" onClick={() => window.location.assign('/rels/new')}>＋ ADD RELATION</button>}
         </div>
       </div>
       <div className="g3 rels-grid">
